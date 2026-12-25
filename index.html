@@ -2,17 +2,19 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phước Hải 2N1Đ — Quản lý Homestay (Đồng bộ nhóm)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Phước Hải 2N1Đ — Lịch trình &amp; Homestay</title>
   <style>
     :root {
-      --bg: #f3f7fb; --card: #ffffff; --content: #f8fafc; --fg: #0f172a; --muted: #475569;
+      --bg: #f2f6fa; --card: #ffffff; --content: #f8fafc; --fg: #0f172a; --muted: #475569;
       --placeholder: #94a3b8; --border: #dbe4ee; --primary: #0284c7; --primary-fg: #ffffff;
       --primary-soft: rgba(2,132,199,0.12); --primary-line: rgba(2,132,199,0.3);
-      --link: #0369a1; --link-soft: rgba(3,105,161,0.12); --link-line: rgba(3,105,161,0.28);
+      --link: #0369a1; --link-soft: rgba(3,105,161,0.11); --link-line: rgba(3,105,161,0.28);
       --success: #059669; --success-soft: rgba(5,150,105,0.12); --success-line: rgba(5,150,105,0.3);
       --warning: #d97706; --warning-soft: rgba(217,119,6,0.14); --warning-line: rgba(217,119,6,0.34);
       --error: #dc2626; --error-soft: rgba(220,38,38,0.11); --error-line: rgba(220,38,38,0.28);
+      --purple: #7c3aed; --purple-soft: rgba(124,58,237,0.12); --purple-line: rgba(124,58,237,0.28);
+      --orange: #ea580c; --orange-soft: rgba(234,88,12,0.12); --orange-line: rgba(234,88,12,0.28);
       --chip-bg: #eef2f7; --shadow: 0 12px 32px rgba(15,23,42,0.08);
     }
     @media (prefers-color-scheme: dark) {
@@ -24,6 +26,8 @@
         --success: #34d399; --success-soft: rgba(52,211,153,0.15); --success-line: rgba(52,211,153,0.32);
         --warning: #fbbf24; --warning-soft: rgba(251,191,36,0.16); --warning-line: rgba(251,191,36,0.35);
         --error: #f87171; --error-soft: rgba(248,113,113,0.16); --error-line: rgba(248,113,113,0.34);
+        --purple: #a78bfa; --purple-soft: rgba(167,139,250,0.16); --purple-line: rgba(167,139,250,0.34);
+        --orange: #fb923c; --orange-soft: rgba(251,146,60,0.16); --orange-line: rgba(251,146,60,0.34);
         --chip-bg: #1b2a44; --shadow: 0 14px 36px rgba(0,0,0,0.4);
       }
     }
@@ -31,15 +35,17 @@
     html, body { margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg); color: var(--fg); font-size: 14px; line-height: 1.45; min-height: 100vh;
+      background: var(--bg); color: var(--fg); font-size: 14px; line-height: 1.48; min-height: 100vh;
+      overflow-x: hidden;
     }
     button, input, select, textarea { font: inherit; color: inherit; }
     a { color: var(--link); }
     code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: var(--chip-bg); padding: 1px 5px; border-radius: 5px; border: 1px solid var(--border); }
     .hidden { display: none !important; }
-    .container { max-width: 1280px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
-    @media (min-width: 640px) { .container { padding: 20px; gap: 16px; } }
-    .surface { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 640px) { .container { padding: 18px 20px; gap: 15px; } }
+    .surface { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    @media (min-width: 640px) { .surface { padding: 16px; } }
     .muted { color: var(--muted); }
     .text-xs { font-size: 12px; }
     .text-sm { font-size: 13px; }
@@ -56,48 +62,151 @@
     /* PIN Gate */
     .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .gate-card { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px; }
-    .gate-icon { width: 46px; height: 46px; border-radius: 14px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
+    .gate-icon { width: 46px; height: 46px; border-radius: 14px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
     .pin-row { position: relative; display: flex; align-items: center; }
     .pin-row input { padding-right: 64px; }
-    .pin-toggle { position: absolute; right: 8px; border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; padding: 4px 6px; }
+    .pin-toggle { position: absolute; right: 8px; border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; padding: 6px 8px; }
     .gate-error { padding: 10px 12px; border-radius: 11px; border: 1px solid var(--error-line); background: var(--error-soft); color: var(--error); font-size: 13px; }
     .gate-error a { color: inherit; font-weight: 700; text-decoration: underline; }
 
-    /* Header / Controls */
-    .header-top { display: flex; flex-direction: column; gap: 14px; }
-    @media (min-width: 960px) { .header-top { flex-direction: row; align-items: flex-start; justify-content: space-between; } }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: var(--content); }
+    /* Header & Sticky Tabs */
+    .header-top { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 900px) { .header-top { flex-direction: row; align-items: flex-start; justify-content: space-between; } }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: var(--content); }
     .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-line); font-weight: 600; }
     .badge-ok { background: var(--success-soft); color: var(--success); border-color: var(--success-line); font-weight: 600; }
-    h1 { margin: 0 0 4px; font-size: 20px; line-height: 1.25; }
-    @media (min-width: 640px) { h1 { font-size: 24px; } }
+    h1 { margin: 0 0 3px; font-size: 19px; line-height: 1.25; }
+    @media (min-width: 640px) { h1 { font-size: 23px; } }
     h2 { margin: 0; font-size: 16px; }
     h3 { margin: 0; font-size: 14px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 13px; border-radius: 11px; border: 1px solid var(--border); background: var(--content); color: var(--fg); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; }
-    .btn:hover:not(:disabled) { opacity: 0.88; border-color: var(--primary); }
+    .actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 13px; min-height: 38px; border-radius: 11px; border: 1px solid var(--border); background: var(--content); color: var(--fg); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+    .btn:hover:not(:disabled) { opacity: 0.9; border-color: var(--primary); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn-success { background: var(--success); color: #ffffff; border-color: var(--success); }
     .btn-link { background: var(--link-soft); color: var(--link); border-color: var(--link-line); }
     .btn-danger { background: var(--error-soft); color: var(--error); border-color: var(--error-line); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-sm { padding: 6px 10px; min-height: 34px; font-size: 12px; border-radius: 9px; }
+    .btn-lg { min-height: 44px; padding: 10px 15px; font-size: 14px; border-radius: 12px; }
     .btn-ghost { background: transparent; color: var(--muted); font-weight: 500; }
     .btn-full { width: 100%; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
-    @media (min-width: 900px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; }
-    .kpi-val { font-size: 19px; font-weight: 700; margin: 2px 0; font-variant-numeric: tabular-nums; }
-
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-    .tab-btn { padding: 8px 14px; border-radius: 11px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .sticky-tabs {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg); padding: 6px 0 8px;
+      margin: -4px 0 -4px;
+    }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { padding: 9px 14px; min-height: 40px; border-radius: 11px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .tab-btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
 
+    /* Itinerary: Next Up & Progress */
+    .next-card {
+      background: var(--card); border: 2px solid var(--primary); border-radius: 18px;
+      padding: 15px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 8px 24px rgba(2,132,199,0.12);
+    }
+    .next-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .next-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); }
+    .next-title { font-size: 18px; font-weight: 700; margin: 0; line-height: 1.3; }
+    .next-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 390px) { .next-actions { grid-template-columns: 1fr; } }
+
+    .plan-toolbar { display: flex; flex-direction: column; gap: 10px; }
+    @media (min-width: 720px) { .plan-toolbar { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .day-pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .day-pills::-webkit-scrollbar { display: none; }
+    .progress-wrap { display: flex; flex-direction: column; gap: 5px; }
+    .progress-bar { width: 100%; height: 8px; border-radius: 999px; background: var(--chip-bg); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--success); transition: width .25s ease; }
+
+    /* Route Analysis collapsible */
+    details.analysis { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    details.analysis summary {
+      list-style: none; cursor: pointer; padding: 13px 15px; font-weight: 700; font-size: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; user-select: none;
+    }
+    details.analysis summary::-webkit-details-marker { display: none; }
+    details.analysis[open] summary { border-bottom: 1px solid var(--border); background: var(--content); }
+    .analysis-body { padding: 14px 15px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 760px) { .analysis-body { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .tip-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+    .tip-box.warn { background: var(--warning-soft); border-color: var(--warning-line); }
+    .tip-box.ok { background: var(--success-soft); border-color: var(--success-line); }
+
+    /* Vertical Timeline */
+    .day-section { display: flex; flex-direction: column; gap: 0; }
+    .day-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 10px 14px; margin: 4px 0 10px; border-radius: 13px;
+      background: var(--primary-soft); border: 1px solid var(--primary-line);
+    }
+    .day-header h2 { font-size: 15px; color: var(--primary); }
+    .timeline-list { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .tl-item { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; position: relative; }
+    .tl-rail { display: flex; flex-direction: column; align-items: center; }
+    .tl-dot {
+      width: 26px; height: 26px; border-radius: 999px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 13px;
+      border: 2px solid var(--card); box-shadow: 0 0 0 1.5px var(--border); margin-top: 10px; z-index: 2;
+    }
+    .tl-line { width: 2px; flex: 1; background: var(--border); min-height: 16px; margin-top: 2px; }
+    .tl-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+      padding: 13px; margin-bottom: 6px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+      transition: opacity .2s ease;
+    }
+    .tl-card.done { opacity: 0.62; background: var(--content); }
+    .tl-card.done .tl-title { text-decoration: line-through; }
+    .tl-card.optional { border-style: dashed; }
+    .tl-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .tl-check {
+      width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0;
+      border: 2px solid var(--border); background: var(--bg); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 14px; font-weight: 800; margin-top: 1px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tl-check.checked { background: var(--success); border-color: var(--success); }
+    .tl-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.32; }
+    .tl-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 12px; }
+    .tl-notes { font-size: 13px; color: var(--fg); opacity: 0.92; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    .tl-hs-box { background: var(--success-soft); border: 1px solid var(--success-line); border-radius: 10px; padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 3px; }
+    .tl-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+    .leg-connector {
+      display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: center;
+      margin: 0 0 6px;
+    }
+    .leg-rail { display: flex; justify-content: center; height: 100%; }
+    .leg-rail::before { content: ""; width: 2px; height: 100%; min-height: 22px; background: var(--border); }
+    .leg-pill {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--muted); padding: 4px 10px; border-radius: 999px;
+      background: var(--content); border: 1px solid var(--border); width: fit-content; max-width: 100%;
+    }
+    .leg-pill a { font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+    /* Category accents */
+    .cat-di_chuyen { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-line); }
+    .cat-cafe { background: var(--orange-soft); color: var(--orange); border-color: var(--orange-line); }
+    .cat-su_kien { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-line); }
+    .cat-homestay { background: var(--success-soft); color: var(--success); border-color: var(--success-line); }
+    .cat-tham_quan { background: var(--link-soft); color: var(--link); border-color: var(--link-line); }
+    .cat-an_uong { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-line); }
+
+    /* Homestays & Shared UI */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 900px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 11px 12px; }
+    .kpi-val { font-size: 19px; font-weight: 700; margin: 2px 0; font-variant-numeric: tabular-nums; }
     .filter-top { display: flex; flex-direction: column; gap: 10px; }
-    @media (min-width: 960px) { .filter-top { flex-direction: row; align-items: center; } }
+    @media (min-width: 900px) { .filter-top { flex-direction: row; align-items: center; } }
     .filter-inputs { display: grid; grid-template-columns: 1fr; gap: 8px; flex: 1; min-width: 0; }
-    @media (min-width: 640px) { .filter-inputs { grid-template-columns: 1.6fr 1fr 1fr; } }
+    @media (min-width: 640px) { .filter-inputs { grid-template-columns: 1.5fr 1fr 1fr; } }
     .filter-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; flex-shrink: 0; }
     .filter-checks label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
     .filter-checks input { accent-color: var(--primary); width: 15px; height: 15px; }
@@ -105,12 +214,13 @@
     .field::placeholder { color: var(--placeholder); }
     .field:focus { border-color: var(--primary); }
     textarea.field { resize: vertical; }
-    .pills { display: flex; gap: 6px; overflow-x: auto; margin-top: 10px; padding-bottom: 2px; }
-    .pill { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .pills { display: flex; gap: 6px; overflow-x: auto; margin-top: 10px; padding-bottom: 2px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .pill.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-line); font-weight: 600; }
 
     .cards-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 900px) { .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 860px) { .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 15px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .card-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -150,11 +260,11 @@
     .text-center { text-align: center; }
     .tpl-box { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 13px; line-height: 1.55; margin: 0; padding: 12px; border-radius: 11px; background: var(--bg); border: 1px solid var(--border); }
 
-    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.54); display: flex; align-items: center; justify-content: center; padding: 10px; }
-    .modal-panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 780px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow); }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.56); display: flex; align-items: center; justify-content: center; padding: 10px; }
+    .modal-panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 760px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow); }
     .modal-panel.narrow { max-width: 560px; }
     .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
-    .modal-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 15px; }
+    .modal-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
     .modal-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); background: var(--content); }
     .form-section { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
     .form-section:first-of-type { padding-top: 0; border-top: none; }
@@ -184,11 +294,10 @@
     .lb-btn { border: 1px solid rgba(255,255,255,0.35); background: rgba(0,0,0,0.5); color: #fff; padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); border-radius: 999px; width: 38px; height: 38px; padding: 0; }
     .lb-prev { left: 8px; } .lb-next { right: 8px; }
-    .banner { padding: 12px 14px; border-radius: 13px; border: 1px solid var(--warning-line); background: var(--warning-soft); color: var(--fg); font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 70; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-size: 13px; font-weight: 600; box-shadow: var(--shadow); max-width: calc(100vw - 24px); text-align: center; }
     .toast.err { border-color: var(--error-line); color: var(--error); }
-    .empty-state { grid-column: 1 / -1; text-align: center; padding: 32px 16px; border: 1px dashed var(--border); border-radius: 16px; background: var(--card); }
-    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 8px 0 18px; }
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 28px 16px; border: 1px dashed var(--border); border-radius: 16px; background: var(--card); }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 8px 0 22px; }
   </style>
 </head>
 <body>
@@ -199,10 +308,10 @@
         <div class="gate-icon">PH</div>
         <div>
           <h1 style="font-size:20px;margin:0">Phước Hải 2N1Đ</h1>
-          <div class="muted text-xs">26–27/12/2026 · 2 phòng đơn · Đồng bộ nhóm</div>
+          <div class="muted text-xs">26–27/12/2026 · Lịch trình &amp; Homestay nhóm</div>
         </div>
       </div>
-      <p class="muted text-sm" style="margin:0">Nhập <strong>mã PIN nhóm</strong> để xem &amp; cùng cập nhật giá phòng, ảnh thực tế trên Supabase.</p>
+      <p class="muted text-sm" style="margin:0">Nhập <strong>mã PIN nhóm</strong> để xem lịch trình từng chặng, chỉ đường Google Maps &amp; tick tiến độ chung trên điện thoại.</p>
       <label class="field-group">
         <span>Mã PIN nhóm *</span>
         <div class="pin-row">
@@ -211,16 +320,16 @@
         </div>
       </label>
       <label class="field-group">
-        <span>Tên của bạn (tùy chọn — để hiện ai vừa sửa)</span>
-        <input id="name-input" type="text" class="field" placeholder="VD: Minh, Lan..." maxlength="40" />
+        <span>Tên của bạn (tùy chọn)</span>
+        <input id="name-input" type="text" class="field" placeholder="VD: Thịnh, Sen..." maxlength="40" />
       </label>
       <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
         <input id="remember-pin" type="checkbox" style="accent-color:var(--primary);width:16px;height:16px" />
         <span>Ghi nhớ PIN trên thiết bị này</span>
       </label>
       <div id="gate-error" class="gate-error hidden"></div>
-      <button id="btn-unlock" type="submit" class="btn btn-primary btn-full">Mở bảng quản lý homestay</button>
-      <div class="muted text-xs" style="text-align:center">Dữ liệu được bảo vệ bởi Supabase RLS + Edge Function. Repo GitHub Pages không chứa mã PIN hay dữ liệu.</div>
+      <button id="btn-unlock" type="submit" class="btn btn-primary btn-lg btn-full">Mở chuyến đi Phước Hải</button>
+      <div class="muted text-xs" style="text-align:center">Đồng bộ bảo mật qua Supabase RLS + Edge Function.</div>
     </form>
   </div>
 
@@ -230,69 +339,138 @@
       <div class="header-top">
         <div style="min-width:0">
           <div class="badges">
-            <span id="sync-badge" class="badge badge-ok">Đã đồng bộ Supabase</span>
+            <span id="sync-badge" class="badge badge-ok">Đã đồng bộ</span>
             <span class="badge badge-primary">Phước Hải 2N1Đ</span>
-            <span class="badge">26–27/12/2026</span>
-            <span class="badge">2 phòng đơn · ~500k/phòng</span>
+            <span class="badge">T7 26/12 – CN 27/12</span>
             <span id="user-badge" class="badge hidden"></span>
           </div>
-          <h1>Quản lý &amp; So sánh Homestay Phước Hải</h1>
-          <p id="sync-subtitle" class="muted text-xs" style="margin:0">Mọi thay đổi về giá, trạng thái &amp; ảnh được lưu chung trên Supabase cho cả nhóm.</p>
+          <h1>Chuyến đi Phước Hải 2N1Đ</h1>
+          <p id="sync-subtitle" class="muted text-xs" style="margin:0">Phà Cát Lái → Đám cưới Nghĩa Thành → Phước Hải → Đèo Nước Ngọt / Thiền viện → Sài Gòn.</p>
         </div>
         <div class="actions">
-          <button id="btn-add" type="button" class="btn btn-primary">+ Thêm homestay</button>
           <button id="btn-refresh" type="button" class="btn btn-sm">Làm mới</button>
           <button id="btn-open-share" type="button" class="btn btn-sm">Chia sẻ / Xuất</button>
-          <button id="btn-import-json" type="button" class="btn btn-ghost btn-sm">Nhập JSON</button>
-          <button id="btn-export-json" type="button" class="btn btn-ghost btn-sm">Xuất JSON</button>
           <button id="btn-lock" type="button" class="btn btn-danger btn-sm">Khóa</button>
-          <input id="input-import-json" type="file" accept="application/json,.json" class="hidden" />
         </div>
       </div>
-      <div id="kpi-grid" class="kpi-grid"></div>
     </header>
 
-    <div id="no-photo-banner" class="banner hidden">
-      <span><strong>Mẹo nạp nhanh 51 ảnh có sẵn:</strong> Hiện trên Supabase chưa có ảnh phòng. Bấm <strong>Nhập JSON</strong> và chọn file <code>phuoc_hai_backup_full.json</code> trong thư mục <code>1_PHUOC_HAI_20261226/</code> để đồng bộ toàn bộ 51 ảnh lên ngay.</span>
-      <button id="btn-banner-import" type="button" class="btn btn-primary btn-sm">Chọn file JSON</button>
+    <!-- Sticky Tab Strip -->
+    <div class="sticky-tabs">
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="plan" class="tab-btn active">Lịch trình 2N1Đ</button>
+        <button type="button" data-tab="cards" class="tab-btn">Homestay</button>
+        <button type="button" data-tab="table" class="tab-btn">Bảng so sánh</button>
+        <button type="button" data-tab="templates" class="tab-btn">Mẫu inbox</button>
+      </nav>
     </div>
 
-    <nav class="tabs" role="tablist">
-      <button type="button" data-tab="cards" class="tab-btn active">Danh sách (Thẻ)</button>
-      <button type="button" data-tab="table" class="tab-btn">So sánh nhanh (Bảng)</button>
-      <button type="button" data-tab="templates" class="tab-btn">Mẫu tin nhắn (Inbox)</button>
-    </nav>
+    <!-- VIEW: ITINERARY (Default!) -->
+    <main id="view-plan" style="display:flex;flex-direction:column;gap:12px">
+      <!-- Next Up Highlight Card -->
+      <div id="next-up-wrap"></div>
 
-    <section id="filter-bar" class="surface" style="padding:13px 14px">
-      <div class="filter-top">
-        <div class="filter-inputs">
-          <input id="search-input" type="search" class="field" placeholder="Tìm tên homestay, đường, SĐT, ghi chú..." />
-          <select id="style-filter-select" class="field">
-            <option value="Tất cả">Loại hình: Tất cả</option>
-            <option value="Kiểu nhà dân / homestay sân vườn">Kiểu nhà dân / sân vườn</option>
-            <option value="Kiểu phòng khách sạn / nhà nghỉ">Kiểu phòng khách sạn / nhà nghỉ</option>
-            <option value="Căn hộ / nguyên căn">Căn hộ / nguyên căn</option>
-            <option value="Bungalow / villa mini">Bungalow / villa mini</option>
-          </select>
-          <select id="sort-select" class="field">
-            <option value="default">Sắp xếp: Mặc định</option>
-            <option value="beachAsc">Gần bờ biển tắm nhất</option>
-            <option value="squareAsc">Gần Quảng trường nhất</option>
-            <option value="mapsDesc">Điểm Google Maps: Cao → Thấp</option>
-            <option value="priceAsc">Giá 2 phòng đơn: Thấp → Cao</option>
-            <option value="scoreDesc">Chấm điểm (/10): Cao → Thấp</option>
-          </select>
+      <!-- Toolbar & Progress -->
+      <section class="surface" style="display:flex;flex-direction:column;gap:10px">
+        <div class="plan-toolbar">
+          <div class="day-pills" id="day-pills">
+            <button type="button" data-day="all" class="pill active">Cả 2 ngày</button>
+            <button type="button" data-day="1" class="pill">Ngày 1 · T7 (26/12)</button>
+            <button type="button" data-day="2" class="pill">Ngày 2 · CN (27/12)</button>
+          </div>
+          <button id="btn-add-it" type="button" class="btn btn-primary btn-sm">+ Thêm điểm đi</button>
         </div>
-        <div class="filter-checks">
-          <label><input id="filter-beach-500" type="checkbox" /> <span>≤ 500m biển</span></label>
-          <label><input id="filter-kitchen" type="checkbox" /> <span>Có bếp</span></label>
+        <div class="progress-wrap">
+          <div class="row-between text-xs">
+            <span class="muted">Tiến độ chuyến đi</span>
+            <strong id="progress-text" class="num">0 / 0 chặng</strong>
+          </div>
+          <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div>
         </div>
+      </section>
+
+      <!-- Route Analysis Collapsible -->
+      <details class="analysis">
+        <summary>
+          <span>Phân tích tuyến đường &amp; Lưu ý quan trọng (bấm xem)</span>
+          <span class="muted text-xs">▾</span>
+        </summary>
+        <div class="analysis-body">
+          <div class="tip-box">
+            <strong>Tổng quãng đường xe máy thực tế (tránh cao tốc)</strong>
+            <span class="muted">• <strong>Ngày 1 (T7):</strong> ~110 km (~2g36p chạy xe, gồm 70 km QL51 từ Phà Cát Lái → Nghĩa Thành + 22.7 km xuống Phước Hải + 15.2 km khứ hồi Bờ kè Lộc An).</span>
+            <span class="muted">• <strong>Ngày 2 (CN):</strong> ~108 km (~2g38p chạy xe, gồm vòng lặp 19.5 km đèo/thiền viện/núi + 88.3 km về Phà Cát Lái).</span>
+          </div>
+          <div class="tip-box ok">
+            <strong>Vì sao dừng CORNER43 trước đám cưới là chuẩn?</strong>
+            <span class="muted">Nhà Sàn Tiệc Cưới Hoàng Vương (3.9★) cuối tuần khá ồn vì nhạc sống/karaoke. Dừng ở <strong>CORNER43 COFFEE &amp; BAKERY</strong> (4.4★, mở 06:00, cách chỉ <strong>1.9 km / 3 phút</strong>) để nghỉ mát, makeup, thay đồ và cho bé út ngồi thoải mái trước giờ tiệc.</span>
+          </div>
+          <div class="tip-box warn">
+            <strong>Cảnh báo Bờ kè Lộc An &amp; Hoàng hôn ~17:35</strong>
+            <span class="muted">Review tháng 12/2026 nhắc cát rất dày (xe máy khó chạy vào), gió mạnh, <strong>không có giữ xe</strong> và đi bộ vài trăm mét từ ghim Maps. Nên đi từ <strong>16:45</strong>, chụp lúc nắng dịu 17:00–17:40 rồi quay về trước khi tối hẳn!</span>
+          </div>
+          <div class="tip-box ok">
+            <strong>Vòng lặp sáng CN không quay đầu xe (~19.5 km / 32p)</strong>
+            <span class="muted">Thứ tự mượt nhất: <strong>Quảng trường → Đèo Nước Ngọt (7.1 km / 9p) → Thiền viện Trúc Lâm Chân Nguyên (2.5 km / 5p) → Núi Minh Đạm (5.0 km / 10p) → về Phước Hải (4.9 km / 8p)</strong>. Đường <em>Mạc Thanh Đạm</em> đang đóng → đi ĐT44A + Chiến khu Minh Đạm. Ở Thiền viện nhớ giữ túi/đồ ăn vì khỉ khá dạn.</span>
+          </div>
+          <div class="tip-box warn">
+            <strong>Chiều CN về Sài Gòn: nên xuất phát 15:15–15:30</strong>
+            <span class="muted">Google Maps mặc định hay chỉ đường cao tốc CT28/CT29 (cấm xe máy!). Đường QL51 hợp lệ mất <strong>~2g06p + chờ phà Cát Lái</strong>. Nếu đi 16:00 sẽ tới phà khoảng 18:10–18:30 đúng lúc kẹt phà &amp; trời tối.</span>
+          </div>
+          <div class="tip-box">
+            <strong>Chờ iu Chill Cafe Phước Hải (điểm chốt hạ cực hợp)</strong>
+            <span class="muted">Nằm sát Quảng trường (chỉ <strong>100 m</strong>), mở 07:00–22:00, có <strong>phòng máy lạnh rộng, Wi-Fi nhanh, chỗ ngắm biển &amp; WC sạch</strong> — tránh nắng giữa trưa nghỉ lấy sức trước chặng về.</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- Timeline Container -->
+      <div id="timeline-container" style="display:flex;flex-direction:column;gap:14px"></div>
+    </main>
+
+    <!-- VIEW: HOMESTAY CARDS -->
+    <section id="view-cards" class="hidden" style="display:flex;flex-direction:column;gap:12px">
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="surface" style="padding:13px 14px">
+        <div class="row-between" style="margin-bottom:10px">
+          <div class="bold text-sm">Quản lý danh sách Homestay</div>
+          <div class="actions">
+            <button id="btn-add" type="button" class="btn btn-primary btn-sm">+ Thêm homestay</button>
+            <button id="btn-import-json" type="button" class="btn btn-ghost btn-sm">Nhập JSON</button>
+            <button id="btn-export-json" type="button" class="btn btn-ghost btn-sm">Xuất JSON</button>
+            <input id="input-import-json" type="file" accept="application/json,.json" class="hidden" />
+          </div>
+        </div>
+        <div class="filter-top">
+          <div class="filter-inputs">
+            <input id="search-input" type="search" class="field" placeholder="Tìm tên homestay, đường, SĐT..." />
+            <select id="style-filter-select" class="field">
+              <option value="Tất cả">Loại hình: Tất cả</option>
+              <option value="Kiểu nhà dân / homestay sân vườn">Kiểu nhà dân / sân vườn</option>
+              <option value="Kiểu phòng khách sạn / nhà nghỉ">Kiểu phòng khách sạn / nhà nghỉ</option>
+              <option value="Căn hộ / nguyên căn">Căn hộ / nguyên căn</option>
+              <option value="Bungalow / villa mini">Bungalow / villa mini</option>
+            </select>
+            <select id="sort-select" class="field">
+              <option value="default">Sắp xếp: Mặc định</option>
+              <option value="beachAsc">Gần bờ biển tắm nhất</option>
+              <option value="squareAsc">Gần Quảng trường nhất</option>
+              <option value="mapsDesc">Điểm Google Maps: Cao → Thấp</option>
+              <option value="priceAsc">Giá 2 phòng đơn: Thấp → Cao</option>
+              <option value="scoreDesc">Chấm điểm (/10): Cao → Thấp</option>
+            </select>
+          </div>
+          <div class="filter-checks">
+            <label><input id="filter-beach-500" type="checkbox" /> <span>≤ 500m biển</span></label>
+            <label><input id="filter-kitchen" type="checkbox" /> <span>Có bếp</span></label>
+          </div>
+        </div>
+        <div id="status-pills" class="pills"></div>
       </div>
-      <div id="status-pills" class="pills"></div>
+      <div id="cards-container" class="cards-grid"></div>
     </section>
 
-    <main id="view-cards"><div id="cards-container" class="cards-grid"></div></main>
-
+    <!-- VIEW: COMPARISON TABLE -->
     <section id="view-table" class="table-wrap hidden">
       <table>
         <thead>
@@ -316,29 +494,63 @@
       <div id="table-empty" class="hidden muted text-sm" style="padding:28px;text-align:center"></div>
     </section>
 
+    <!-- VIEW: TEMPLATES -->
     <section id="view-templates" class="hidden" style="display:flex;flex-direction:column;gap:12px">
       <div class="surface row-between">
         <div>
-          <h2 style="font-size:15px">Cá nhân hóa tin nhắn hỏi 2 phòng đơn</h2>
-          <p class="muted text-xs" style="margin:2px 0 0">Chọn căn muốn nhắn để tự điền tên homestay &amp; tổng giá (nếu có).</p>
+          <h2 style="font-size:15px">Mẫu tin nhắn hỏi 2 phòng đơn</h2>
+          <p class="muted text-xs" style="margin:2px 0 0">Chọn căn muốn nhắn để tự điền tên &amp; tổng giá.</p>
         </div>
         <select id="template-homestay-select" class="field" style="max-width:260px"></select>
       </div>
       <div id="templates-container" style="display:flex;flex-direction:column;gap:12px"></div>
     </section>
 
-    <footer>
-      Đồng bộ trực tiếp với <strong>Supabase</strong> (<code>travel-plans-phuoc-hai</code>) qua Edge Function có khóa PIN nhóm.
-    </footer>
+    <footer>Đồng bộ trực tiếp với <strong>Supabase</strong> · Chạm vào từng chặng để chỉ đường hoặc tick hoàn thành.</footer>
   </div>
 
-  <!-- Edit Modal -->
-  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+  <!-- Itinerary Add/Edit Modal -->
+  <div id="it-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel narrow">
+      <div class="modal-head">
+        <h2 id="it-modal-title">Thêm điểm lịch trình</h2>
+        <button id="btn-close-it" type="button" class="btn btn-sm">Đóng</button>
+      </div>
+      <form id="it-form" class="modal-body">
+        <input id="it-id" type="hidden" />
+        <div class="grid-2">
+          <label class="field-group"><span>Ngày</span><select id="it-day" class="field"><option value="1">Ngày 1 · Thứ 7 (26/12)</option><option value="2">Ngày 2 · Chủ Nhật (27/12)</option></select></label>
+          <label class="field-group"><span>Khung giờ</span><input id="it-time" type="text" class="field" placeholder="VD: 12:00 – 13:15" /></label>
+          <label class="field-group span-2"><span>Tiêu đề hoạt động *</span><input id="it-title" type="text" required class="field" placeholder="VD: Ăn trưa quán hàu sữa..." /></label>
+          <label class="field-group"><span>Tên địa điểm</span><input id="it-place" type="text" class="field" /></label>
+          <label class="field-group"><span>Nhóm</span><select id="it-category" class="field"><option value="di_chuyen">🏍️ Di chuyển</option><option value="cafe">☕ Cà phê / Nghỉ</option><option value="su_kien">💍 Đám cưới / Sự kiện</option><option value="homestay">🏠 Homestay</option><option value="tham_quan">🌅 Tham quan / Biển</option><option value="an_uong">🦐 Ăn uống</option></select></label>
+          <label class="field-group span-2"><span>Địa chỉ</span><input id="it-address" type="text" class="field" /></label>
+          <label class="field-group span-2"><span>Link Google Maps địa điểm</span><input id="it-maps-url" type="url" class="field" placeholder="https://maps.app.goo.gl/..." /></label>
+          <label class="field-group span-2"><span>Link chỉ đường tới điểm kế tiếp</span><input id="it-dir-url" type="url" class="field" /></label>
+          <label class="field-group"><span>Quãng đường / phút</span><input id="it-drive-info" type="text" class="field" placeholder="VD: 2.5 km · ~5 phút" /></label>
+          <label class="field-group"><span>Giờ mở cửa</span><input id="it-hours" type="text" class="field" placeholder="VD: 07:00 – 22:00" /></label>
+          <label class="field-group span-2"><span>Ghi chú / Lưu ý</span><textarea id="it-notes" rows="3" class="field"></textarea></label>
+          <label class="field-group"><span>Thứ tự sắp xếp</span><input id="it-order" type="number" step="5" class="field num" value="100" /></label>
+          <label class="check-card" style="align-self:end"><input id="it-optional" type="checkbox" /> <span>Tùy chọn (có thể bỏ qua)</span></label>
+        </div>
+      </form>
+      <div class="modal-foot">
+        <button id="btn-delete-it" type="button" class="btn btn-danger btn-sm hidden">Xóa điểm</button>
+        <div class="actions" style="margin-left:auto">
+          <button id="btn-cancel-it" type="button" class="btn btn-sm">Hủy</button>
+          <button id="btn-save-it" type="submit" form="it-form" class="btn btn-primary btn-sm">Lưu lên Supabase</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Homestay Edit Modal -->
+  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-panel">
       <div class="modal-head">
         <div>
           <h2 id="edit-modal-title">Thêm homestay mới</h2>
-          <p class="muted text-xs" style="margin:2px 0 0">Nhấn <kbd>Ctrl+V</kbd> để dán ảnh chụp màn hình. Ảnh tự nén trước khi lưu lên Supabase.</p>
+          <p class="muted text-xs" style="margin:2px 0 0">Nhấn <kbd>Ctrl+V</kbd> để dán ảnh. Lưu chung lên Supabase.</p>
         </div>
         <button id="btn-close-edit" type="button" class="btn btn-sm">Đóng</button>
       </div>
@@ -351,7 +563,7 @@
             <label class="field-group"><span>Trạng thái</span><select id="f-status" class="field"><option>Chưa hỏi</option><option>Đã inbox</option><option>Còn phòng</option><option>Shortlist</option><option>Đã chốt</option><option>Hết phòng</option><option>Loại</option></select></label>
             <label class="field-group"><span>Kiểu homestay</span><select id="f-style-type" class="field"><option>Kiểu nhà dân / homestay sân vườn</option><option>Kiểu phòng khách sạn / nhà nghỉ</option><option>Căn hộ / nguyên căn</option><option>Bungalow / villa mini</option><option>Chưa rõ</option></select></label>
             <label class="field-group"><span>SĐT / Zalo</span><input id="f-phone" type="text" class="field" /></label>
-            <label class="field-group span-2"><span>Mô tả không gian thực tế</span><input id="f-style-note" type="text" class="field" /></label>
+            <label class="field-group span-2"><span>Mô tả không gian</span><input id="f-style-note" type="text" class="field" /></label>
             <label class="field-group span-2"><span>Địa chỉ</span><input id="f-address" type="text" class="field" /></label>
             <label class="field-group"><span>Link Google Maps</span><input id="f-maps-url" type="url" class="field" /></label>
             <label class="field-group"><span>Website / Facebook</span><input id="f-website-url" type="url" class="field" /></label>
@@ -363,49 +575,48 @@
           </div>
         </div>
         <div class="form-section">
-          <div class="section-label">2. Khoảng cách đi bộ &amp; Tiêu chí lọc</div>
+          <div class="section-label">2. Khoảng cách đi bộ &amp; Tiêu chí</div>
           <div class="grid-3">
             <label class="field-group"><span>Ra biển tắm (m)</span><input id="f-dist-beach-m" type="number" min="0" step="10" class="field" /></label>
             <label class="field-group"><span>Đi bộ ra biển (phút)</span><input id="f-walk-beach-min" type="number" min="0" step="1" class="field" /></label>
             <label class="field-group"><span>Ra Quảng trường (m)</span><input id="f-dist-square-m" type="number" min="0" step="10" class="field" /></label>
             <label class="field-group"><span>Đi bộ ra QT (phút)</span><input id="f-walk-square-min" type="number" min="0" step="1" class="field" /></label>
             <label class="field-group span-2"><span>Ghi chú bãi tắm</span><input id="f-dist-beach-note" type="text" class="field" /></label>
-            <label class="field-group span-3"><span>Ghi chú đường ra Quảng trường / Chợ</span><input id="f-dist-square-note" type="text" class="field" /></label>
+            <label class="field-group span-3"><span>Ghi chú Quảng trường / Chợ</span><input id="f-dist-square-note" type="text" class="field" /></label>
           </div>
           <div class="grid-2">
-            <label class="check-card"><input id="c-beach" type="checkbox" /> <span>Bãi tắm được ≤ 500m</span></label>
-            <label class="check-card"><input id="c-square" type="checkbox" /> <span>Gần Quảng trường / Chợ</span></label>
+            <label class="check-card"><input id="c-beach" type="checkbox" /> <span>Bãi tắm ≤ 500m</span></label>
+            <label class="check-card"><input id="c-square" type="checkbox" /> <span>Gần QT / Chợ</span></label>
             <label class="check-card"><input id="c-parking" type="checkbox" /> <span>Gửi xe máy an toàn</span></label>
             <label class="check-card"><input id="c-clean" type="checkbox" /> <span>Sạch sẽ, WC riêng, máy lạnh</span></label>
-            <label class="check-card span-2"><input id="c-kitchen" type="checkbox" /> <span>Có bếp / sân ăn hải sản (Điểm cộng)</span></label>
+            <label class="check-card span-2"><input id="c-kitchen" type="checkbox" /> <span>Có bếp / sân ăn hải sản</span></label>
           </div>
         </div>
         <div class="form-section">
           <div class="row-between">
-            <div class="section-label">3. Báo giá đêm T7 (26/12/2026) — 2 phòng đơn</div>
+            <div class="section-label">3. Báo giá đêm T7 (2 phòng đơn)</div>
             <span id="live-price-summary" class="tag soft-muted">Tổng 2 phòng đơn: Chưa có giá</span>
           </div>
           <div class="grid-3">
-            <label class="field-group"><span>Phòng đơn #1 (VNĐ)</span><input id="f-price-s1" type="number" min="0" step="10000" class="field num" placeholder="VD: 450000" /></label>
-            <label class="field-group"><span>Phòng đơn #2 (trống = bằng #1)</span><input id="f-price-s2" type="number" min="0" step="10000" class="field num" placeholder="Đồng giá để trống" /></label>
+            <label class="field-group"><span>Phòng đơn #1</span><input id="f-price-s1" type="number" min="0" step="10000" class="field num" /></label>
+            <label class="field-group"><span>Phòng đơn #2 (trống = #1)</span><input id="f-price-s2" type="number" min="0" step="10000" class="field num" /></label>
             <label class="field-group"><span>Phụ thu</span><input id="f-extra-fee" type="number" min="0" step="10000" class="field num" value="0" /></label>
-            <label class="field-group span-2"><span>Quy định cọc / hủy / ghi chú giá</span><input id="f-deposit-note" type="text" class="field" /></label>
-            <label class="field-group"><span>Chấm điểm (/10)</span><input id="f-score" type="number" min="0" max="10" step="0.5" class="field num" /></label>
+            <label class="field-group span-2"><span>Quy định cọc / hủy</span><input id="f-deposit-note" type="text" class="field" /></label>
+            <label class="field-group"><span>Điểm (/10)</span><input id="f-score" type="number" min="0" max="10" step="0.5" class="field num" /></label>
           </div>
         </div>
         <div class="form-section">
-          <div class="section-label">4. Đánh giá &amp; Ghi chú inbox</div>
+          <div class="section-label">4. Đánh giá &amp; Ghi chú</div>
           <div class="grid-2">
-            <label class="field-group"><span>Ưu điểm / Review khen</span><textarea id="f-pros" rows="3" class="field"></textarea></label>
-            <label class="field-group"><span>Lưu ý / Review 1–3★</span><textarea id="f-cons" rows="3" class="field"></textarea></label>
-            <label class="field-group span-2"><span>Nhật ký trao đổi với chủ</span><textarea id="f-chat-notes" rows="2" class="field"></textarea></label>
+            <label class="field-group"><span>Ưu điểm</span><textarea id="f-pros" rows="3" class="field"></textarea></label>
+            <label class="field-group"><span>Lưu ý / Review chê</span><textarea id="f-cons" rows="3" class="field"></textarea></label>
+            <label class="field-group span-2"><span>Nhật ký inbox</span><textarea id="f-chat-notes" rows="2" class="field"></textarea></label>
           </div>
         </div>
         <div class="form-section">
-          <div class="row-between"><div class="section-label">5. Ảnh phòng thực tế (tối đa 15 ảnh/căn)</div><span id="photo-count-badge" class="muted text-xs">0 ảnh</span></div>
+          <div class="row-between"><div class="section-label">5. Ảnh phòng (tối đa 15 ảnh/căn)</div><span id="photo-count-badge" class="muted text-xs">0 ảnh</span></div>
           <div id="photo-dropzone" class="dropzone">
-            <div class="text-sm semibold">Kéo thả ảnh, bấm chọn nhiều ảnh, hoặc nhấn <kbd>Ctrl+V</kbd> dán ảnh</div>
-            <div class="muted text-xs" style="margin-top:3px">KHÔNG tải lên ảnh CCCD hoặc bill cọc có thông tin nhạy cảm nếu chia sẻ rộng.</div>
+            <div class="text-sm semibold">Kéo thả ảnh, bấm chọn, hoặc <kbd>Ctrl+V</kbd> dán ảnh</div>
             <input id="f-photo-input" type="file" accept="image/*" multiple class="hidden" />
           </div>
           <div id="photo-preview-grid" class="photo-grid"></div>
@@ -424,23 +635,23 @@
   <!-- Share Modal -->
   <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-panel narrow">
-      <div class="modal-head"><h2>Chia sẻ &amp; Xuất dữ liệu</h2><button id="btn-close-share" type="button" class="btn btn-sm">Đóng</button></div>
+      <div class="modal-head"><h2>Chia sẻ &amp; Sao lưu</h2><button id="btn-close-share" type="button" class="btn btn-sm">Đóng</button></div>
       <div class="modal-body" style="gap:11px">
         <div class="share-card highlight">
-          <h3>1. Tải bản HTML chỉ xem offline (kèm ảnh)</h3>
-          <p class="text-xs" style="margin:0">Phù hợp khi muốn gửi 1 file xem nhanh không cần mã PIN.</p>
-          <button id="btn-download-share-html" type="button" class="btn btn-primary btn-full">Tải file HTML chỉ xem (.html)</button>
+          <h3>Copy lịch trình 2N1Đ gửi Zalo / Messenger</h3>
+          <p class="text-xs" style="margin:0">Dạng text gọn đẹp kèm giờ, địa chỉ &amp; link Google Maps từng chặng.</p>
+          <button id="btn-copy-plan-text" type="button" class="btn btn-primary btn-full">Copy toàn bộ lịch trình 2N1Đ</button>
         </div>
         <div class="share-card">
-          <h3>2. Copy tóm tắt gửi Zalo / Messenger</h3>
+          <h3>Copy tóm tắt homestay</h3>
           <div class="grid-2">
-            <button id="btn-copy-summary-shortlist" type="button" class="btn btn-sm btn-full">Copy Shortlist / Chốt</button>
-            <button id="btn-copy-summary-all" type="button" class="btn btn-sm btn-full">Copy tất cả căn</button>
+            <button id="btn-copy-summary-shortlist" type="button" class="btn btn-sm btn-full">Shortlist / Đã chốt</button>
+            <button id="btn-copy-summary-all" type="button" class="btn btn-sm btn-full">Tất cả homestay</button>
           </div>
         </div>
         <div class="share-card">
-          <h3>3. Sao lưu JSON</h3>
-          <button id="btn-modal-export-json" type="button" class="btn btn-sm btn-full">Tải file sao lưu JSON (.json)</button>
+          <h3>Xuất file JSON sao lưu toàn bộ</h3>
+          <button id="btn-modal-export-json" type="button" class="btn btn-sm btn-full">Tải file JSON (.json)</button>
         </div>
       </div>
     </div>
@@ -448,7 +659,7 @@
 
   <!-- Lightbox -->
   <div id="lightbox-modal" class="lightbox hidden" role="dialog" aria-modal="true">
-    <div class="lb-head"><span id="lightbox-caption" class="truncate"></span><div class="actions"><span id="lightbox-counter" class="num" style="opacity:.85"></span><button id="btn-lb-close" type="button" class="lb-btn">Đóng (Esc)</button></div></div>
+    <div class="lb-head"><span id="lightbox-caption" class="truncate"></span><div class="actions"><span id="lightbox-counter" class="num" style="opacity:.85"></span><button id="btn-lb-close" type="button" class="lb-btn">Đóng</button></div></div>
     <div class="lb-stage"><button id="btn-lb-prev" type="button" class="lb-btn lb-prev">‹</button><img id="lightbox-img" src="" alt="" /><button id="btn-lb-next" type="button" class="lb-btn lb-next">›</button></div>
   </div>
 
@@ -469,14 +680,32 @@
       const FILTER_PILLS = ['Tất cả', 'Chưa hỏi', 'Đã inbox', 'Còn phòng', 'Shortlist', 'Đã chốt', 'Hết phòng/Loại'];
       const BUDGET_TOTAL = 1000000;
 
+      const CAT_META = {
+        di_chuyen: { icon: '🏍️', label: 'Di chuyển' },
+        cafe: { icon: '☕', label: 'Cà phê / Nghỉ' },
+        su_kien: { icon: '💍', label: 'Đám cưới' },
+        homestay: { icon: '🏠', label: 'Homestay' },
+        tham_quan: { icon: '🌅', label: 'Tham quan' },
+        an_uong: { icon: '🦐', label: 'Ăn uống' }
+      };
+
       let activePin = '';
       let activeUser = '';
       let lastSyncTs = 0;
-      let state = { trip: null, homestays: [] };
+      let state = { trip: null, homestays: [], itinerary: [] };
       let ui = {
-        tab: 'cards', statusFilter: 'Tất cả', styleFilter: 'Tất cả',
-        search: '', sort: 'default', onlyBeach500: false, onlyKitchen: false,
-        templateTargetId: '', editingPhotos: [], lightboxPhotos: [], lightboxIndex: 0
+        tab: 'plan',
+        dayFilter: 'all',
+        statusFilter: 'Tất cả',
+        styleFilter: 'Tất cả',
+        search: '',
+        sort: 'default',
+        onlyBeach500: false,
+        onlyKitchen: false,
+        templateTargetId: '',
+        editingPhotos: [],
+        lightboxPhotos: [],
+        lightboxIndex: 0
       };
 
       const el = (id) => document.getElementById(id);
@@ -506,24 +735,21 @@
 
       function formatTimeShort(iso) {
         if (!iso) return '';
-        const d = new Date(iso);
-        if (Number.isNaN(d.getTime())) return '';
-        const pad = n => String(n).padStart(2, '0');
-        return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1);
+        const d = new Date(iso); if (Number.isNaN(d.getTime())) return '';
+        const p = n => String(n).padStart(2, '0');
+        return p(d.getHours()) + ':' + p(d.getMinutes()) + ' ' + p(d.getDate()) + '/' + p(d.getMonth() + 1);
       }
 
       let toastTimer = null;
-      function showToast(msg, isError = false, persistMs = 3400) {
-        const t = el('toast');
-        t.textContent = msg;
+      function showToast(msg, isError = false, persistMs = 3000) {
+        const t = el('toast'); t.textContent = msg;
         t.className = 'toast' + (isError ? ' err' : '');
         clearTimeout(toastTimer);
         if (persistMs > 0) toastTimer = setTimeout(() => t.classList.add('hidden'), persistMs);
       }
 
       function setSyncBadge(text, ok = true) {
-        const b = el('sync-badge');
-        b.textContent = text;
+        const b = el('sync-badge'); b.textContent = text;
         b.className = 'badge ' + (ok ? 'badge-ok' : 'badge-primary');
       }
 
@@ -532,81 +758,41 @@
         const url = method === 'GET' ? (API_URL + '?trip_id=' + encodeURIComponent(TRIP_ID)) : API_URL;
         const res = await fetch(url, {
           method,
-          headers: {
-            'apikey': PUBLISHABLE_KEY,
-            'x-trip-pin': pin,
-            ...(bodyObj ? { 'Content-Type': 'application/json' } : {})
-          },
+          headers: { 'apikey': PUBLISHABLE_KEY, 'x-trip-pin': pin, ...(bodyObj ? { 'Content-Type': 'application/json' } : {}) },
           ...(bodyObj ? { body: JSON.stringify(bodyObj) } : {})
         });
-        let data = {};
-        try { data = await res.json(); } catch {}
-        if (!res.ok) {
-          const err = new Error(data.error || ('HTTP ' + res.status));
-          err.status = res.status;
-          throw err;
-        }
+        let data = {}; try { data = await res.json(); } catch {}
+        if (!res.ok) { const err = new Error(data.error || ('HTTP ' + res.status)); err.status = res.status; throw err; }
         return data;
       }
 
-      function showGateError(htmlMsg) {
-        const box = el('gate-error');
-        box.innerHTML = htmlMsg;
-        box.classList.remove('hidden');
-      }
-
-      function clearSavedPin() {
-        activePin = '';
-        sessionStorage.removeItem(KEY_PIN_SESSION);
-        localStorage.removeItem(KEY_PIN_LOCAL);
-      }
-
+      function showGateError(htmlMsg) { const box = el('gate-error'); box.innerHTML = htmlMsg; box.classList.remove('hidden'); }
+      function clearSavedPin() { activePin = ''; sessionStorage.removeItem(KEY_PIN_SESSION); localStorage.removeItem(KEY_PIN_LOCAL); }
       function lockApp(errMsgHtml = '') {
-        clearSavedPin();
-        el('app').classList.add('hidden');
-        el('pin-gate').classList.remove('hidden');
-        el('pin-input').value = '';
-        if (errMsgHtml) showGateError(errMsgHtml);
-        else el('gate-error').classList.add('hidden');
+        clearSavedPin(); el('app').classList.add('hidden'); el('pin-gate').classList.remove('hidden'); el('pin-input').value = '';
+        if (errMsgHtml) showGateError(errMsgHtml); else el('gate-error').classList.add('hidden');
       }
 
       async function unlockWithPin(pin, remember, userName) {
         el('gate-error').classList.add('hidden');
-        el('btn-unlock').disabled = true;
-        el('btn-unlock').textContent = 'Đang kiểm tra PIN...';
+        el('btn-unlock').disabled = true; el('btn-unlock').textContent = 'Đang kiểm tra PIN...';
         try {
           await apiFetch('POST', { action: 'verify_pin' }, pin);
-          activePin = pin;
-          activeUser = (userName || '').trim();
+          activePin = pin; activeUser = (userName || '').trim();
           if (activeUser) localStorage.setItem(KEY_USER_NAME, activeUser);
-          if (remember) {
-            localStorage.setItem(KEY_PIN_LOCAL, pin);
-            sessionStorage.removeItem(KEY_PIN_SESSION);
-          } else {
-            sessionStorage.setItem(KEY_PIN_SESSION, pin);
-            localStorage.removeItem(KEY_PIN_LOCAL);
-          }
-          el('pin-gate').classList.add('hidden');
-          el('app').classList.remove('hidden');
-          if (activeUser) {
-            el('user-badge').textContent = 'Bạn: ' + activeUser;
-            el('user-badge').classList.remove('hidden');
-          } else {
-            el('user-badge').classList.add('hidden');
-          }
+          if (remember) { localStorage.setItem(KEY_PIN_LOCAL, pin); sessionStorage.removeItem(KEY_PIN_SESSION); }
+          else { sessionStorage.setItem(KEY_PIN_SESSION, pin); localStorage.removeItem(KEY_PIN_LOCAL); }
+          el('pin-gate').classList.add('hidden'); el('app').classList.remove('hidden');
+          if (activeUser) { el('user-badge').textContent = 'Bạn: ' + activeUser; el('user-badge').classList.remove('hidden'); }
+          else el('user-badge').classList.add('hidden');
           await loadFromCloud(true);
         } catch (err) {
-          if (err.status === 503) {
-            showGateError('Chưa tạo mã PIN <code>TRIP_PIN</code> trên Supabase.<br>Mở <a href="' + SECRETS_URL + '" target="_blank" rel="noopener">Edge Functions → Secrets</a> → thêm biến tên <code>TRIP_PIN</code> với mật khẩu nhóm bạn chọn, rồi thử lại.');
-          } else if (err.status === 401) {
-            showGateError('Sai mã PIN nhóm. Vui lòng nhập lại.');
-          } else {
-            showGateError('Không kết nối được Supabase: ' + escapeHtml(err.message));
-          }
-          if (el('app').classList.contains('hidden') === false) lockApp();
+          if (err.status === 503) showGateError('Chưa tạo biến <code>TRIP_PIN</code> trên Supabase.<br>Mở <a href="' + SECRETS_URL + '" target="_blank" rel="noopener">Edge Functions → Secrets</a> để thiết lập rồi thử lại.');
+          else if (err.status === 401) showGateError('Sai mã PIN nhóm. Vui lòng nhập lại.');
+          else showGateError('Không kết nối được Supabase: ' + escapeHtml(err.message));
+          if (!el('app').classList.contains('hidden')) lockApp();
         } finally {
-          el('btn-unlock').disabled = false;
-          el('btn-unlock').textContent = 'Mở bảng quản lý homestay';
+          el('btn-unlock').disabled = false; el('btn-unlock').textContent = 'Mở chuyến đi Phước Hải';
         }
       }
 
@@ -616,35 +802,156 @@
           const data = await apiFetch('GET');
           state.trip = data.trip;
           state.homestays = Array.isArray(data.homestays) ? data.homestays : [];
+          state.itinerary = Array.isArray(data.itinerary) ? data.itinerary : [];
           lastSyncTs = Date.now();
-          const tStr = formatTimeShort(data.syncedAt);
-          setSyncBadge('Đã đồng bộ · ' + tStr, true);
-          el('sync-subtitle').textContent = 'Đang hiển thị ' + state.homestays.length + ' homestay trực tiếp từ Supabase. Ai cập nhật đều thấy ngay khi mở lại/làm mới.';
-          const totalPhotos = state.homestays.reduce((s, h) => s + ((h.photos && h.photos.length) || 0), 0);
-          el('no-photo-banner').classList.toggle('hidden', !(state.homestays.length > 0 && totalPhotos === 0));
+          setSyncBadge('Đã đồng bộ · ' + formatTimeShort(data.syncedAt), true);
           renderAll();
-          if (showMsg) showToast('Đã tải ' + state.homestays.length + ' homestay (' + totalPhotos + ' ảnh)');
+          if (showMsg) showToast('Đã tải lịch trình (' + state.itinerary.length + ' chặng) & ' + state.homestays.length + ' homestay');
         } catch (err) {
           setSyncBadge('Lỗi đồng bộ', false);
-          if (err.status === 401) lockApp('Phiên mã PIN không còn hợp lệ (có thể chủ nhóm vừa đổi PIN).');
+          if (err.status === 401) lockApp('Phiên mã PIN không còn hợp lệ.');
           else showToast('Lỗi tải dữ liệu: ' + err.message, true);
         }
       }
 
+      function getConfirmedHomestay() {
+        return state.homestays.find(h => h.status === 'Đã chốt') || null;
+      }
+
+      function renderTabs() {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === ui.tab));
+        el('view-plan').classList.toggle('hidden', ui.tab !== 'plan');
+        el('view-cards').classList.toggle('hidden', ui.tab !== 'cards');
+        el('view-table').classList.toggle('hidden', ui.tab !== 'table');
+        el('view-templates').classList.toggle('hidden', ui.tab !== 'templates');
+      }
+
+      function renderItinerary() {
+        const items = state.itinerary;
+        const doneCount = items.filter(i => i.isDone).length;
+        const totalCount = items.length;
+        const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+        el('progress-text').textContent = doneCount + ' / ' + totalCount + ' chặng (' + pct + '%)';
+        el('progress-fill').style.width = pct + '%';
+
+        document.querySelectorAll('#day-pills [data-day]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.day === ui.dayFilter);
+        });
+
+        const confirmedHs = getConfirmedHomestay();
+
+        // Next Up card
+        const nextItem = items.find(i => !i.isDone);
+        const nextWrap = el('next-up-wrap');
+        if (!items.length) {
+          nextWrap.innerHTML = '';
+        } else if (!nextItem) {
+          nextWrap.innerHTML = '<div class="next-card" style="border-color:var(--success)"><div class="next-label color-ok">Hoàn thành chuyến đi!</div><p class="next-title">Cả nhóm đã đi xong toàn bộ ' + totalCount + ' chặng. Chúc về nhà an toàn!</p></div>';
+        } else {
+          const meta = CAT_META[nextItem.category] || CAT_META.tham_quan;
+          const isHs = nextItem.category === 'homestay';
+          const effectiveMaps = (isHs && confirmedHs && confirmedHs.mapsUrl) ? confirmedHs.mapsUrl : (nextItem.mapsUrl || nextItem.directionsUrl);
+          const navHref = safeUrl(effectiveMaps);
+          const placeLabel = (isHs && confirmedHs) ? confirmedHs.name : nextItem.placeName;
+          nextWrap.innerHTML =
+            '<div class="next-card">' +
+              '<div class="next-top">' +
+                '<span class="next-label">Chặng tiếp theo · Ngày ' + nextItem.dayNum + '</span>' +
+                '<span class="tag soft-primary num">' + escapeHtml(nextItem.timeSlot || 'Linh hoạt') + '</span>' +
+              '</div>' +
+              '<h2 class="next-title">' + meta.icon + ' ' + escapeHtml(nextItem.title) + '</h2>' +
+              (placeLabel ? '<div class="text-sm semibold">' + escapeHtml(placeLabel) + (nextItem.openingHours ? ' <span class="muted" style="font-weight:400">· ' + escapeHtml(nextItem.openingHours) + '</span>' : '') + '</div>' : '') +
+              (nextItem.notes ? '<div class="muted text-xs clamp-2">' + escapeHtml(nextItem.notes) + '</div>' : '') +
+              '<div class="next-actions">' +
+                (navHref ? '<a href="' + escapeHtml(navHref) + '" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Chỉ đường Maps</a>' : '<button type="button" data-it-edit="' + escapeHtml(nextItem.id) + '" class="btn btn-primary btn-lg">Thêm link Maps</button>') +
+                '<button type="button" data-it-toggle="' + escapeHtml(nextItem.id) + '" data-next-done="1" class="btn btn-success btn-lg">Xong chặng này ✓</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        // Group by day
+        const daysToShow = ui.dayFilter === 'all' ? [1, 2] : [Number(ui.dayFilter)];
+        const dayTitles = {
+          1: { label: 'Ngày 1 · Thứ 7 (26/12/2026)', sub: 'Phà Cát Lái → Nghĩa Thành → Phước Hải · ~110 km (~2g36p)' },
+          2: { label: 'Ngày 2 · Chủ Nhật (27/12/2026)', sub: 'Vòng lặp Đèo/Thiền viện/Minh Đạm → Chill → Sài Gòn · ~108 km (~2g38p)' }
+        };
+
+        el('timeline-container').innerHTML = daysToShow.map(dayNum => {
+          const dayItems = items.filter(i => i.dayNum === dayNum);
+          if (!dayItems.length) {
+            return '<section class="day-section"><div class="day-header"><h2>' + dayTitles[dayNum].label + '</h2></div><div class="surface muted text-sm">Chưa có điểm nào cho ngày này.</div></section>';
+          }
+          const rowsHtml = dayItems.map((it, idx) => {
+            const meta = CAT_META[it.category] || CAT_META.tham_quan;
+            const isLast = idx === dayItems.length - 1;
+            const isHs = it.category === 'homestay';
+            const hsHref = (isHs && confirmedHs) ? safeUrl(confirmedHs.mapsUrl) : '';
+            const mapsHref = safeUrl(it.mapsUrl);
+            const dirHref = safeUrl(it.directionsUrl);
+
+            const hsBox = isHs
+              ? (confirmedHs
+                  ? '<div class="tl-hs-box"><strong>🏠 Homestay đã chốt: ' + escapeHtml(confirmedHs.name) + '</strong>' +
+                    (confirmedHs.address ? '<span>' + escapeHtml(confirmedHs.address) + '</span>' : '') +
+                    (confirmedHs.phone ? '<span>SĐT: <a href="tel:' + escapeHtml(confirmedHs.phone.replace(/\s+/g, '')) + '">' + escapeHtml(confirmedHs.phone) + '</a></span>' : '') +
+                    '</div>'
+                  : '<div class="muted text-xs" style="padding:7px 9px;border-radius:9px;border:1px dashed var(--border)">Chưa đánh dấu homestay "Đã chốt" ở tab <strong>Homestay</strong>.</div>')
+              : '';
+
+            const cardHtml =
+              '<div class="tl-item">' +
+                '<div class="tl-rail">' +
+                  '<div class="tl-dot cat-' + escapeHtml(it.category) + '">' + meta.icon + '</div>' +
+                  ((!isLast || it.driveInfo) ? '<div class="tl-line"></div>' : '') +
+                '</div>' +
+                '<article class="tl-card' + (it.isDone ? ' done' : '') + (it.isOptional ? ' optional' : '') + '">' +
+                  '<div class="tl-head">' +
+                    '<div style="min-width:0;display:flex;flex-direction:column;gap:4px">' +
+                      '<div class="tl-meta">' +
+                        (it.timeSlot ? '<span class="tag soft-primary num">' + escapeHtml(it.timeSlot) + '</span>' : '') +
+                        '<span class="tag tag-square cat-' + escapeHtml(it.category) + '">' + meta.label + '</span>' +
+                        (it.isOptional ? '<span class="tag tag-square soft-muted">Tùy chọn</span>' : '') +
+                      '</div>' +
+                      '<h3 class="tl-title">' + escapeHtml(it.title) + '</h3>' +
+                    '</div>' +
+                    '<button type="button" class="tl-check' + (it.isDone ? ' checked' : '') + '" data-it-toggle="' + escapeHtml(it.id) + '" data-next-done="' + (it.isDone ? '0' : '1') + '" aria-label="Đánh dấu xong">' + (it.isDone ? '✓' : '') + '</button>' +
+                  '</div>' +
+                  (it.placeName ? '<div class="text-sm semibold">' + escapeHtml(it.placeName) + '</div>' : '') +
+                  ((it.address || it.openingHours) ? '<div class="muted text-xs">' + (it.address ? escapeHtml(it.address) : '') + (it.address && it.openingHours ? ' · ' : '') + (it.openingHours ? '<strong style="color:var(--fg)">' + escapeHtml(it.openingHours) + '</strong>' : '') + '</div>' : '') +
+                  hsBox +
+                  (it.notes ? '<div class="tl-notes">' + escapeHtml(it.notes) + '</div>' : '') +
+                  '<div class="tl-actions">' +
+                    (hsHref ? '<a href="' + escapeHtml(hsHref) + '" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Maps Homestay</a>' : '') +
+                    (mapsHref ? '<a href="' + escapeHtml(mapsHref) + '" target="_blank" rel="noopener" class="btn btn-link btn-sm">Mở Maps</a>' : '') +
+                    '<button type="button" data-it-edit="' + escapeHtml(it.id) + '" class="btn btn-sm">Sửa</button>' +
+                  '</div>' +
+                '</article>' +
+              '</div>';
+
+            const legHtml = (it.driveInfo && !isLast)
+              ? '<div class="leg-connector"><div class="leg-rail"></div><div class="leg-pill"><span>🏍️ ' + escapeHtml(it.driveInfo) + '</span>' + (dirHref ? '<a href="' + escapeHtml(dirHref) + '" target="_blank" rel="noopener">Đường đi →</a>' : '') + '</div></div>'
+              : (it.driveInfo && isLast && dirHref
+                  ? '<div class="leg-connector"><div class="leg-rail"></div><div class="leg-pill"><span>🏍️ ' + escapeHtml(it.driveInfo) + '</span><a href="' + escapeHtml(dirHref) + '" target="_blank" rel="noopener">Chỉ đường về →</a></div></div>'
+                  : '');
+
+            return cardHtml + legHtml;
+          }).join('');
+
+          return '<section class="day-section"><div class="day-header"><h2>' + dayTitles[dayNum].label + '</h2><span class="muted text-xs">' + dayTitles[dayNum].sub + '</span></div><div class="timeline-list">' + rowsHtml + '</div></section>';
+        }).join('');
+      }
+
+      // Homestay view functions
       function getFilteredHomestays() {
         const q = ui.search.trim().toLowerCase();
         const list = state.homestays.filter(hs => {
-          if (ui.statusFilter === 'Hết phòng/Loại') {
-            if (hs.status !== 'Hết phòng' && hs.status !== 'Loại') return false;
-          } else if (ui.statusFilter !== 'Tất cả' && hs.status !== ui.statusFilter) return false;
+          if (ui.statusFilter === 'Hết phòng/Loại') { if (hs.status !== 'Hết phòng' && hs.status !== 'Loại') return false; }
+          else if (ui.statusFilter !== 'Tất cả' && hs.status !== ui.statusFilter) return false;
           if (ui.styleFilter !== 'Tất cả' && hs.styleType !== ui.styleFilter) return false;
-          if (ui.onlyBeach500) {
-            const okM = hs.distBeachM !== null && hs.distBeachM <= 500;
-            if (!okM && !(hs.checks && hs.checks.nearBeach500)) return false;
-          }
+          if (ui.onlyBeach500 && !((hs.distBeachM !== null && hs.distBeachM <= 500) || (hs.checks && hs.checks.nearBeach500))) return false;
           if (ui.onlyKitchen && !(hs.checks && hs.checks.hasKitchen)) return false;
           if (q) {
-            const hay = [hs.name, hs.address, hs.phone, hs.styleType, hs.styleNote, hs.pros, hs.cons, hs.chatNotes, hs.distBeachNote, hs.distSquareNote].join(' ').toLowerCase();
+            const hay = [hs.name, hs.address, hs.phone, hs.styleType, hs.styleNote, hs.pros, hs.cons, hs.chatNotes].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -663,22 +970,11 @@
         const shortlist = state.homestays.filter(h => h.status === 'Shortlist' || h.status === 'Đã chốt').length;
         const prices = state.homestays.map(calcTotalPrice).filter(p => p !== null);
         const bestPrice = prices.length ? Math.min(...prices) : null;
-        const homeCnt = state.homestays.filter(h => (h.styleType || '').includes('nhà dân')).length;
-        const hotelCnt = state.homestays.filter(h => (h.styleType || '').includes('khách sạn')).length;
-
         el('kpi-grid').innerHTML =
-          '<div class="kpi"><div class="muted text-xs">Tổng homestay</div><div class="kpi-val">' + total + '</div><div class="muted text-xs">' + homeCnt + ' nhà dân · ' + hotelCnt + ' khách sạn</div></div>' +
-          '<div class="kpi"><div class="muted text-xs">≤ 500m bãi tắm</div><div class="kpi-val color-ok">' + near500 + '</div><div class="muted text-xs">Đi bộ thuận tiện</div></div>' +
-          '<div class="kpi"><div class="muted text-xs">Giá 2 phòng đơn tốt nhất</div><div class="kpi-val">' + (bestPrice !== null ? escapeHtml(formatVnd(bestPrice)) : 'Chưa có') + '</div><div class="muted text-xs">Ngân sách ~1.000.000đ</div></div>' +
-          '<div class="kpi"><div class="muted text-xs">Shortlist / Đã chốt</div><div class="kpi-val color-primary">' + shortlist + '</div><div class="muted text-xs">Cả nhóm đang chọn</div></div>';
-      }
-
-      function renderTabs() {
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === ui.tab));
-        el('view-cards').classList.toggle('hidden', ui.tab !== 'cards');
-        el('view-table').classList.toggle('hidden', ui.tab !== 'table');
-        el('view-templates').classList.toggle('hidden', ui.tab !== 'templates');
-        el('filter-bar').classList.toggle('hidden', ui.tab === 'templates');
+          '<div class="kpi"><div class="muted text-xs">Tổng homestay</div><div class="kpi-val">' + total + '</div></div>' +
+          '<div class="kpi"><div class="muted text-xs">≤ 500m bãi tắm</div><div class="kpi-val color-ok">' + near500 + '</div></div>' +
+          '<div class="kpi"><div class="muted text-xs">Giá 2 phòng đơn tốt nhất</div><div class="kpi-val">' + (bestPrice !== null ? escapeHtml(formatVnd(bestPrice)) : 'Chưa có') + '</div></div>' +
+          '<div class="kpi"><div class="muted text-xs">Shortlist / Đã chốt</div><div class="kpi-val color-primary">' + shortlist + '</div></div>';
       }
 
       function renderStatusPills() {
@@ -691,105 +987,71 @@
         }).join('');
       }
 
-      function renderBudgetBadge(total) {
-        if (total === null) return '<span class="tag soft-muted">Chưa có giá</span>';
-        const diff = total - BUDGET_TOTAL;
-        return diff <= 0 ? '<span class="tag soft-success">Trong ngân sách</span>' : '<span class="tag soft-warning">Vượt ' + escapeHtml(formatShortVnd(diff)) + '</span>';
-      }
-
       function renderCards(list) {
         const container = el('cards-container');
-        if (!list.length) { container.innerHTML = '<div class="empty-state"><p class="bold" style="margin:0 0 4px">Không có homestay khớp bộ lọc</p><p class="muted text-xs" style="margin:0">Thử đổi bộ lọc hoặc bấm "+ Thêm homestay".</p></div>'; return; }
+        if (!list.length) { container.innerHTML = '<div class="empty-state"><p class="bold" style="margin:0">Không có homestay khớp bộ lọc</p></div>'; return; }
         container.innerHTML = list.map(hs => {
           const total = calcTotalPrice(hs), reqCount = calcRequiredCount(hs), c = hs.checks || {};
           const mapsHref = safeUrl(hs.mapsUrl), webHref = safeUrl(hs.websiteUrl);
           const photos = hs.photos || [], cover = photos[0] ? safeDataImg(photos[0].dataUrl) : '';
           const ratingBad = hs.mapsRating !== null && hs.mapsRating < 4.0;
-          const priceSub = (hs.priceSingle1 !== null || hs.priceSingle2 !== null)
-            ? ('Đơn #1: <strong style="color:var(--fg)">' + escapeHtml(formatShortVnd(hs.priceSingle1 ?? hs.priceSingle2)) + '</strong> · Đơn #2: <strong style="color:var(--fg)">' + escapeHtml(formatShortVnd(hs.priceSingle2 ?? hs.priceSingle1)) + '</strong>')
-            : 'Chưa inbox hỏi giá 2 phòng đơn';
           const photoHtml = photos.length
-            ? '<div style="display:flex;flex-direction:column;gap:6px"><div class="photo-cover" data-open-lb="' + escapeHtml(hs.id) + '" data-lb-idx="0"><img src="' + cover + '" alt="' + escapeHtml(hs.name) + '" loading="lazy" /><span class="photo-count-overlay">' + photos.length + ' ảnh · Bấm phóng to</span></div>' +
+            ? '<div style="display:flex;flex-direction:column;gap:6px"><div class="photo-cover" data-open-lb="' + escapeHtml(hs.id) + '" data-lb-idx="0"><img src="' + cover + '" loading="lazy" /><span class="photo-count-overlay">' + photos.length + ' ảnh</span></div>' +
               (photos.length > 1 ? '<div class="thumbs">' + photos.map((ph, i) => '<button type="button" class="thumb-btn" data-open-lb="' + escapeHtml(hs.id) + '" data-lb-idx="' + i + '"><img src="' + safeDataImg(ph.dataUrl) + '" loading="lazy" /></button>').join('') + '</div>' : '') + '</div>'
-            : '<button type="button" class="photo-empty-btn" data-edit="' + escapeHtml(hs.id) + '">Chưa có ảnh — Bấm để tải ảnh hoặc dán bằng Ctrl+V</button>';
-          const updText = (hs.updatedBy || hs.updatedAt) ? ('Cập nhật: ' + (hs.updatedBy ? escapeHtml(hs.updatedBy) : 'Nhóm') + (hs.updatedAt ? ' · ' + formatTimeShort(hs.updatedAt) : '')) : '';
-
+            : '<button type="button" class="photo-empty-btn" data-edit="' + escapeHtml(hs.id) + '">Chưa có ảnh — Bấm thêm ảnh</button>';
           return '<article class="card">' +
             '<div class="card-head"><div style="min-width:0"><div class="card-title-row"><h3 class="card-title">' + escapeHtml(hs.name) + '</h3>' + (hs.score !== null ? '<span class="tag soft-primary num">' + hs.score + '/10</span>' : '') + '</div>' +
             '<div class="chips" style="margin-top:5px"><span class="tag tag-square ' + styleTagClass(hs.styleType) + '">' + escapeHtml(shortStyleLabel(hs.styleType)) + '</span>' + (hs.mapsRating !== null ? '<span class="tag tag-square ' + (ratingBad ? 'soft-error' : 'soft-muted') + '">★ ' + hs.mapsRating.toFixed(1) + ' (' + (hs.mapsReviewCount ?? 0) + ')</span>' : '') + '</div></div>' +
             '<select data-quick-status="' + escapeHtml(hs.id) + '" class="status-select ' + statusClass(hs.status) + '">' + STATUSES.map(st => '<option value="' + escapeHtml(st) + '"' + (hs.status === st ? ' selected' : '') + '>' + escapeHtml(st) + '</option>').join('') + '</select></div>' +
-            (hs.styleNote ? '<div class="muted text-xs clamp-2"><strong style="color:var(--fg)">Không gian:</strong> ' + escapeHtml(hs.styleNote) + '</div>' : '') +
-            '<div class="dist-grid"><div class="dist-box"><div class="muted text-xs">Bờ biển tắm được</div><div class="bold num ' + (hs.distBeachM !== null && hs.distBeachM <= 500 ? 'color-ok' : 'color-warn') + '">' + escapeHtml(renderDistPair(hs.distBeachM, hs.walkBeachMin)) + '</div></div>' +
-            '<div class="dist-box"><div class="muted text-xs">Quảng trường Phước Hải</div><div class="bold num ' + (hs.distSquareM !== null && hs.distSquareM <= 500 ? 'color-ok' : 'muted') + '">' + escapeHtml(renderDistPair(hs.distSquareM, hs.walkSquareMin)) + '</div></div></div>' +
-            '<div class="price-box"><div class="row-between"><span class="muted text-xs">Tổng 2 phòng đơn (T7)</span>' + renderBudgetBadge(total) + '</div><div class="row-between"><span class="price-main">' + (total !== null ? escapeHtml(formatVnd(total)) : 'Chưa hỏi giá') + '</span><span class="muted text-xs num">' + priceSub + '</span></div></div>' +
-            '<div class="chips"><span class="tag tag-square ' + (c.nearBeach500 ? 'soft-success' : 'soft-muted') + '">' + (c.nearBeach500 ? '✓' : '○') + ' Biển ≤500m</span><span class="tag tag-square ' + (c.nearSquareMarket ? 'soft-success' : 'soft-muted') + '">' + (c.nearSquareMarket ? '✓' : '○') + ' Gần QT/Chợ</span><span class="tag tag-square ' + (c.safeParking ? 'soft-success' : 'soft-muted') + '">' + (c.safeParking ? '✓' : '○') + ' Gửi xe</span><span class="tag tag-square ' + (c.hasKitchen ? 'soft-primary' : 'soft-muted') + '">' + (c.hasKitchen ? '✓' : '○') + ' Có bếp</span><span class="tag tag-square soft-muted num">' + reqCount + '/4 bắt buộc</span></div>' +
+            '<div class="dist-grid"><div class="dist-box"><div class="muted text-xs">Bờ biển tắm</div><div class="bold num ' + (hs.distBeachM !== null && hs.distBeachM <= 500 ? 'color-ok' : 'color-warn') + '">' + escapeHtml(renderDistPair(hs.distBeachM, hs.walkBeachMin)) + '</div></div>' +
+            '<div class="dist-box"><div class="muted text-xs">Quảng trường</div><div class="bold num">' + escapeHtml(renderDistPair(hs.distSquareM, hs.walkSquareMin)) + '</div></div></div>' +
+            '<div class="price-box"><div class="row-between"><span class="muted text-xs">Tổng 2 phòng đơn (T7)</span><span class="price-main">' + (total !== null ? escapeHtml(formatVnd(total)) : 'Chưa hỏi') + '</span></div></div>' +
+            '<div class="chips"><span class="tag tag-square ' + (c.nearBeach500 ? 'soft-success' : 'soft-muted') + '">≤500m</span><span class="tag tag-square ' + (c.hasKitchen ? 'soft-primary' : 'soft-muted') + '">Bếp</span><span class="tag tag-square soft-muted num">' + reqCount + '/4</span></div>' +
             photoHtml +
-            ((hs.pros || hs.cons) ? '<div class="text-xs" style="display:flex;flex-direction:column;gap:4px">' + (hs.pros ? '<div class="clamp-2"><strong class="color-ok">+ Ưu điểm:</strong> ' + escapeHtml(hs.pros) + '</div>' : '') + (hs.cons ? '<div class="clamp-2"><strong class="color-warn">! Lưu ý:</strong> ' + escapeHtml(hs.cons) + '</div>' : '') + '</div>' : '') +
-            (updText ? '<div class="muted text-xs">' + updText + '</div>' : '') +
-            '<div class="card-actions"><button type="button" data-edit="' + escapeHtml(hs.id) + '" class="btn btn-primary btn-sm">Sửa / Giá &amp; ảnh</button><button type="button" data-copy-inbox="' + escapeHtml(hs.id) + '" class="btn btn-sm">Copy hỏi phòng</button>' +
-            (mapsHref ? '<a href="' + escapeHtml(mapsHref) + '" target="_blank" rel="noopener noreferrer" class="btn btn-link btn-sm">Maps</a>' : '') +
-            (webHref ? '<a href="' + escapeHtml(webHref) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Web</a>' : '') +
-            (hs.phone ? '<button type="button" data-copy-phone="' + escapeHtml(hs.phone) + '" class="btn btn-sm">Copy SĐT</button>' : '') + '</div></article>';
+            ((hs.pros || hs.cons) ? '<div class="text-xs" style="display:flex;flex-direction:column;gap:3px">' + (hs.pros ? '<div class="clamp-2"><strong class="color-ok">+</strong> ' + escapeHtml(hs.pros) + '</div>' : '') + (hs.cons ? '<div class="clamp-2"><strong class="color-warn">!</strong> ' + escapeHtml(hs.cons) + '</div>' : '') + '</div>' : '') +
+            '<div class="card-actions"><button type="button" data-edit="' + escapeHtml(hs.id) + '" class="btn btn-primary btn-sm">Sửa</button><button type="button" data-copy-inbox="' + escapeHtml(hs.id) + '" class="btn btn-sm">Copy hỏi</button>' +
+            (mapsHref ? '<a href="' + escapeHtml(mapsHref) + '" target="_blank" rel="noopener" class="btn btn-link btn-sm">Maps</a>' : '') +
+            (webHref ? '<a href="' + escapeHtml(webHref) + '" target="_blank" rel="noopener" class="btn btn-sm">Web</a>' : '') +
+            (hs.phone ? '<button type="button" data-copy-phone="' + escapeHtml(hs.phone) + '" class="btn btn-sm">SĐT</button>' : '') + '</div></article>';
         }).join('');
       }
 
       function renderTable(list) {
         const tbody = el('table-body'), empty = el('table-empty');
-        if (!list.length) { tbody.innerHTML = ''; empty.classList.remove('hidden'); empty.textContent = 'Không có homestay nào khớp bộ lọc.'; return; }
+        if (!list.length) { tbody.innerHTML = ''; empty.classList.remove('hidden'); empty.textContent = 'Không có homestay khớp bộ lọc.'; return; }
         empty.classList.add('hidden');
         tbody.innerHTML = list.map(hs => {
           const total = calcTotalPrice(hs), reqCount = calcRequiredCount(hs), c = hs.checks || {}, pUnit = hs.priceSingle1 ?? hs.priceSingle2;
-          return '<tr data-edit="' + escapeHtml(hs.id) + '"><td><div class="semibold">' + escapeHtml(hs.name) + '</div>' + (hs.phone ? '<div class="muted text-xs">' + escapeHtml(hs.phone) + '</div>' : '') + '</td>' +
-            '<td><span class="tag tag-square ' + styleTagClass(hs.styleType) + '">' + escapeHtml(shortStyleLabel(hs.styleType)) + '</span></td>' +
-            '<td><span class="tag ' + statusClass(hs.status) + '">' + escapeHtml(hs.status) + '</span></td>' +
-            '<td class="text-xs num ' + (hs.distBeachM !== null && hs.distBeachM <= 500 ? 'color-ok bold' : 'color-warn') + '">' + escapeHtml(renderDistPair(hs.distBeachM, hs.walkBeachMin)) + '</td>' +
-            '<td class="text-xs num">' + escapeHtml(renderDistPair(hs.distSquareM, hs.walkSquareMin)) + '</td>' +
-            '<td class="text-right num text-xs">' + (pUnit !== null ? escapeHtml(formatVnd(pUnit)) : '—') + '</td>' +
-            '<td class="text-right num bold">' + (total !== null ? escapeHtml(formatVnd(total)) : '—') + '</td>' +
-            '<td class="text-center text-xs"><span class="semibold">' + reqCount + '/4</span>' + (c.hasKitchen ? ' <span class="tag tag-square soft-primary">Bếp</span>' : '') + '</td>' +
-            '<td class="text-center text-xs ' + (hs.mapsRating !== null && hs.mapsRating < 4 ? 'color-err bold' : '') + '">' + (hs.mapsRating !== null ? '★ ' + hs.mapsRating.toFixed(1) + ' (' + (hs.mapsReviewCount ?? 0) + ')' : '—') + '</td>' +
-            '<td class="text-center num bold">' + (hs.score !== null ? hs.score + '/10' : '—') + '</td>' +
-            '<td class="text-center num text-xs">' + (hs.photos ? hs.photos.length : 0) + '</td>' +
-            '<td class="text-right"><button type="button" data-edit="' + escapeHtml(hs.id) + '" class="btn btn-sm">Sửa</button></td></tr>';
+          return '<tr data-edit="' + escapeHtml(hs.id) + '"><td><strong>' + escapeHtml(hs.name) + '</strong></td><td><span class="tag tag-square ' + styleTagClass(hs.styleType) + '">' + escapeHtml(shortStyleLabel(hs.styleType)) + '</span></td><td><span class="tag ' + statusClass(hs.status) + '">' + escapeHtml(hs.status) + '</span></td><td class="text-xs num">' + escapeHtml(renderDistPair(hs.distBeachM, hs.walkBeachMin)) + '</td><td class="text-xs num">' + escapeHtml(renderDistPair(hs.distSquareM, hs.walkSquareMin)) + '</td><td class="text-right num text-xs">' + (pUnit !== null ? escapeHtml(formatVnd(pUnit)) : '—') + '</td><td class="text-right num bold">' + (total !== null ? escapeHtml(formatVnd(total)) : '—') + '</td><td class="text-center text-xs">' + reqCount + '/4' + (c.hasKitchen ? ' + Bếp' : '') + '</td><td class="text-center text-xs">' + (hs.mapsRating !== null ? '★ ' + hs.mapsRating.toFixed(1) : '—') + '</td><td class="text-center num bold">' + (hs.score !== null ? hs.score + '/10' : '—') + '</td><td class="text-center num text-xs">' + (hs.photos ? hs.photos.length : 0) + '</td><td class="text-right"><button type="button" data-edit="' + escapeHtml(hs.id) + '" class="btn btn-sm">Sửa</button></td></tr>';
         }).join('');
       }
 
       function buildTemplates(hs) {
         const namePart = hs ? ' bên ' + hs.name : '';
         const total = hs ? calcTotalPrice(hs) : null;
-        const totalText = total !== null ? formatVnd(total) : '[điền số tiền]';
         return [
-          {
-            title: 'Mẫu 1 — Inbox hỏi lần đầu (2 phòng đơn, loại hình, vị trí)',
-            desc: 'Dùng gửi đồng loạt Zalo/Facebook cho các căn lọt vòng lọc.',
-            text: 'Dạ em chào anh/chị' + namePart + ' ạ!\nNhóm em dự định đi Phước Hải đêm Thứ 7 (26/12/2026), check-out Chủ Nhật (27/12/2026) (2N1Đ).\nEm muốn hỏi nhà mình còn trống 2 phòng đơn (mỗi phòng 1 giường riêng, không cần phòng đôi) không ạ?\n\nAnh/chị báo giúp em một số thông tin nhé:\n1. Giá trọn gói cuối tuần (đêm 26/12) cho 2 phòng đơn là bao nhiêu ạ? Có phụ thu gì thêm không?\n2. Phòng bên mình là kiểu nhà dân / homestay sân vườn hay kiểu phòng khách sạn / nhà nghỉ ạ? (có tách cho thuê 2 phòng lẻ không ạ?)\n3. Từ chỗ mình đi bộ ra bờ biển tắm được khoảng bao nhiêu mét / mất bao nhiêu phút? Đi bộ ra Quảng trường Phước Hải mất bao lâu ạ?\n4. Nhà mình có chỗ gửi xe máy an toàn qua đêm không ạ? (nhóm em đi xe máy)\n5. Cả 2 phòng đều có WC riêng, máy lạnh, nước nóng chứ ạ? Nhà mình có bếp hoặc sân dùng chung để ăn hải sản không ạ?\n6. Nhờ anh/chị gửi giúp em ảnh hoặc video thực tế hiện tại của 2 phòng đơn trên ạ.\n\nEm cảm ơn anh/chị!'
-          },
-          {
-            title: 'Mẫu 2 — Hỏi chốt điều kiện trước khi đặt cọc',
-            desc: 'Gửi sau khi chọn được căn ưng ý để tránh phụ thu và rủi ro chuyển cọc.',
-            text: 'Dạ em thấy 2 phòng' + namePart + ' khá ưng ạ. Trước khi chuyển cọc em xác nhận lại mấy thông tin cho chắc chắn nhé:\n- Loại phòng: 2 phòng đơn, đêm 26/12 – check-out 27/12/2026.\n- Tổng tiền 2 phòng: ' + totalText + ' (không phát sinh phụ thu khác).\n- Giờ check-in / check-out của bên mình là mấy giờ ạ? Nếu nhóm em tới sớm hoặc về trễ một chút có gửi đồ/xe trước được không?\n- Số tiền đặt cọc là bao nhiêu % ạ? Chính sách hủy hoặc đổi ngày như thế nào?\n- Anh/chị cho em xin STK ngân hàng chính chủ (khớp SĐT Zalo/Google Maps) và xác nhận giúp em địa chỉ chính xác để em lưu lại nhé.'
-          },
-          {
-            title: 'Mẫu 3 — Xác nhận sau khi chuyển cọc',
-            desc: 'Gửi kèm ảnh bill chuyển khoản.',
-            text: 'Dạ em đã chuyển khoản đặt cọc [số tiền cọc] lúc [giờ chuyển] rồi ạ (em gửi kèm ảnh bill).\nAnh/chị xác nhận giúp em đã nhận được và giữ giúp nhóm em' + namePart + ':\n- Tên người đặt: [Tên của bạn] — SĐT: [SĐT]\n- Phòng: 2 phòng đơn (đi xe máy)\n- Ngày nhận phòng: Thứ 7, 26/12/2026 (dự kiến đến lúc [giờ])\n- Ngày trả phòng: Chủ Nhật, 27/12/2026\n- Số tiền còn lại thanh toán khi nhận phòng: [Tổng tiền - Tiền cọc]\n\nEm cảm ơn anh/chị!'
-          }
+          { title: 'Mẫu 1 — Hỏi 2 phòng đơn', text: 'Dạ em chào anh/chị' + namePart + ' ạ!\nNhóm em đi Phước Hải đêm T7 (26/12/2026) – CN (27/12/2026), cần 2 phòng đơn (không cần phòng đôi). Cho em xin giá trọn gói, khoảng cách đi bộ ra bãi tắm & quảng trường, chỗ gửi xe máy và ảnh phòng thực tế nhé ạ!' },
+          { title: 'Mẫu 2 — Xác nhận trước khi cọc', text: 'Dạ em chốt 2 phòng đơn' + namePart + ' đêm 26/12 – 27/12/2026, tổng tiền ' + (total !== null ? formatVnd(total) : '[điền số tiền]') + '. Anh/chị xác nhận giúp em giờ check-in/out, % cọc và STK chính chủ nhé ạ.' }
         ];
       }
 
       function renderTemplates() {
-        el('template-homestay-select').innerHTML = '<option value="">-- Chung (không điền tên cụ thể) --</option>' +
+        el('template-homestay-select').innerHTML = '<option value="">-- Chung --</option>' +
           state.homestays.map(h => '<option value="' + escapeHtml(h.id) + '"' + (ui.templateTargetId === h.id ? ' selected' : '') + '>' + escapeHtml(h.name) + '</option>').join('');
         const target = state.homestays.find(h => h.id === ui.templateTargetId) || null;
         el('templates-container').innerHTML = buildTemplates(target).map((tpl, idx) =>
-          '<div class="surface" style="display:flex;flex-direction:column;gap:10px"><div class="row-between"><div><h3 style="font-size:15px">' + escapeHtml(tpl.title) + '</h3><p class="muted text-xs" style="margin:2px 0 0">' + escapeHtml(tpl.desc) + '</p></div><button type="button" data-copy-tpl="' + idx + '" class="btn btn-primary btn-sm">Copy mẫu này</button></div><pre class="tpl-box">' + escapeHtml(tpl.text) + '</pre></div>'
+          '<div class="surface" style="display:flex;flex-direction:column;gap:10px"><div class="row-between"><h3>' + escapeHtml(tpl.title) + '</h3><button type="button" data-copy-tpl="' + idx + '" class="btn btn-primary btn-sm">Copy</button></div><pre class="tpl-box">' + escapeHtml(tpl.text) + '</pre></div>'
         ).join('');
       }
 
       function renderAll() {
-        renderKpis(); renderTabs(); renderStatusPills();
+        renderTabs();
+        renderItinerary();
+        renderKpis();
+        renderStatusPills();
         const filtered = getFilteredHomestays();
-        renderCards(filtered); renderTable(filtered);
+        renderCards(filtered);
+        renderTable(filtered);
         if (ui.tab === 'templates') renderTemplates();
       }
 
@@ -798,29 +1060,53 @@
           if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
           else { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
           showToast(successMsg);
-        } catch { showToast('Không thể tự copy — vui lòng bôi đen copy thủ công.', true); }
+        } catch { showToast('Vui lòng bôi đen copy thủ công.', true); }
       }
 
+      // Itinerary Modal
+      function openItModal(id) {
+        const it = id ? state.itinerary.find(x => x.id === id) : null;
+        el('it-modal-title').textContent = it ? 'Chỉnh sửa điểm lịch trình' : 'Thêm điểm lịch trình mới';
+        el('btn-delete-it').classList.toggle('hidden', !it);
+        el('it-id').value = it ? it.id : '';
+        el('it-day').value = it ? String(it.dayNum) : (ui.dayFilter === '2' ? '2' : '1');
+        el('it-time').value = it ? (it.timeSlot || '') : '';
+        el('it-title').value = it ? (it.title || '') : '';
+        el('it-place').value = it ? (it.placeName || '') : '';
+        el('it-category').value = it ? (it.category || 'tham_quan') : 'an_uong';
+        el('it-address').value = it ? (it.address || '') : '';
+        el('it-maps-url').value = it ? (it.mapsUrl || '') : '';
+        el('it-dir-url').value = it ? (it.directionsUrl || '') : '';
+        el('it-drive-info').value = it ? (it.driveInfo || '') : '';
+        el('it-hours').value = it ? (it.openingHours || '') : '';
+        el('it-notes').value = it ? (it.notes || '') : '';
+        el('it-order').value = it ? (it.sortOrder ?? 100) : 100;
+        el('it-optional').checked = it ? Boolean(it.isOptional) : false;
+        el('it-modal').classList.remove('hidden');
+      }
+      const closeItModal = () => el('it-modal').classList.add('hidden');
+
+      // Homestay Modal
       function updateLivePriceSummary() {
         const total = calcTotalPrice({ priceSingle1: el('f-price-s1').value, priceSingle2: el('f-price-s2').value, extraFee: el('f-extra-fee').value });
         const b = el('live-price-summary');
         if (total === null) { b.className = 'tag soft-muted'; b.textContent = 'Tổng 2 phòng đơn: Chưa có giá'; return; }
         const diff = total - BUDGET_TOTAL;
-        if (diff <= 0) { b.className = 'tag soft-success'; b.textContent = 'Tổng 2 phòng đơn: ' + formatVnd(total) + ' (Trong ngân sách)'; }
-        else { b.className = 'tag soft-warning'; b.textContent = 'Tổng 2 phòng đơn: ' + formatVnd(total) + ' (+' + formatVnd(diff) + ')'; }
+        b.className = 'tag ' + (diff <= 0 ? 'soft-success' : 'soft-warning');
+        b.textContent = 'Tổng: ' + formatVnd(total) + (diff <= 0 ? ' (Ổn)' : ' (+' + formatVnd(diff) + ')');
       }
 
       function renderEditPhotos() {
         el('photo-count-badge').textContent = ui.editingPhotos.length + ' ảnh';
         el('photo-preview-grid').innerHTML = ui.editingPhotos.map((ph, idx) =>
-          '<div class="photo-item"><div class="photo-item-img"><img src="' + safeDataImg(ph.dataUrl) + '" alt="' + escapeHtml(ph.caption || 'Ảnh ' + (idx + 1)) + '" /><button type="button" class="photo-rm" data-rm-photo="' + escapeHtml(ph.id) + '">✕</button></div><input type="text" class="photo-cap" data-cap-photo="' + escapeHtml(ph.id) + '" value="' + escapeHtml(ph.caption) + '" placeholder="Ghi chú ảnh..." /></div>'
+          '<div class="photo-item"><div class="photo-item-img"><img src="' + safeDataImg(ph.dataUrl) + '" alt="Ảnh ' + (idx + 1) + '" /><button type="button" class="photo-rm" data-rm-photo="' + escapeHtml(ph.id) + '">✕</button></div><input type="text" class="photo-cap" data-cap-photo="' + escapeHtml(ph.id) + '" value="' + escapeHtml(ph.caption) + '" placeholder="Ghi chú ảnh..." /></div>'
         ).join('');
       }
 
       function openEditModal(id) {
         const hs = id ? state.homestays.find(h => h.id === id) : null;
         const c = (hs && hs.checks) || {};
-        el('edit-modal-title').textContent = hs ? ('Chỉnh sửa: ' + hs.name) : 'Thêm homestay mới';
+        el('edit-modal-title').textContent = hs ? ('Sửa: ' + hs.name) : 'Thêm homestay mới';
         el('btn-delete-hs').classList.toggle('hidden', !hs);
         el('f-id').value = hs ? hs.id : '';
         el('f-name').value = hs ? hs.name : '';
@@ -856,9 +1142,7 @@
         ui.editingPhotos = hs && hs.photos ? hs.photos.map(p => ({ ...p })) : [];
         renderEditPhotos(); updateLivePriceSummary();
         el('edit-modal').classList.remove('hidden');
-        setTimeout(() => el('f-name').focus(), 40);
       }
-
       const closeEditModal = () => el('edit-modal').classList.add('hidden');
 
       function compressImageFile(file) {
@@ -867,7 +1151,7 @@
           reader.onerror = () => reject(new Error('Không đọc được ảnh'));
           reader.onload = () => {
             const img = new Image();
-            img.onerror = () => reject(new Error('File không phải ảnh hợp lệ'));
+            img.onerror = () => reject(new Error('File không hợp lệ'));
             img.onload = () => {
               const MAX = 720; let w = img.width, h = img.height;
               if (w > MAX || h > MAX) { if (w >= h) { h = Math.round((h * MAX) / w); w = MAX; } else { w = Math.round((w * MAX) / h); h = MAX; } }
@@ -908,9 +1192,6 @@
         el('lightbox-img').src = safeDataImg(p.dataUrl);
         el('lightbox-caption').textContent = p.caption ? (p.owner + ' — ' + p.caption) : p.owner;
         el('lightbox-counter').textContent = (ui.lightboxIndex + 1) + ' / ' + ui.lightboxPhotos.length;
-        const multi = ui.lightboxPhotos.length > 1;
-        el('btn-lb-prev').classList.toggle('hidden', !multi);
-        el('btn-lb-next').classList.toggle('hidden', !multi);
       }
       const closeLightbox = () => el('lightbox-modal').classList.add('hidden');
 
@@ -921,78 +1202,134 @@
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
-      const dateStamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()); };
+
+      function buildPlanText() {
+        const lines = ['LỊCH TRÌNH PHƯỚC HẢI 2N1Đ (26–27/12/2026)', '========================================'];
+        [1, 2].forEach(d => {
+          lines.push('', d === 1 ? '--- NGÀY 1 · THỨ 7 (26/12) ---' : '--- NGÀY 2 · CHỦ NHẬT (27/12) ---');
+          state.itinerary.filter(i => i.dayNum === d).forEach(it => {
+            lines.push((it.isDone ? '✅ ' : '⬜ ') + '[' + (it.timeSlot || '') + '] ' + it.title + (it.isOptional ? ' (tùy chọn)' : ''));
+            if (it.placeName) lines.push('   📍 ' + it.placeName);
+            if (it.mapsUrl) lines.push('   🗺️ ' + it.mapsUrl);
+            if (it.driveInfo) lines.push('   🏍️ ' + it.driveInfo);
+          });
+        });
+        return lines.join('\n');
+      }
 
       function buildSummaryText(onlyShortlist) {
         const list = onlyShortlist ? state.homestays.filter(h => h.status === 'Shortlist' || h.status === 'Đã chốt') : state.homestays;
-        if (!list.length) return 'Chưa có homestay nào trong danh sách này.';
-        return 'HOMESTAY PHƯỚC HẢI (26–27/12/2026 | 2 phòng đơn | ~500k/phòng)\n----------------------------------------\n' +
-          list.map((h, i) => {
-            const total = calcTotalPrice(h);
-            return [
-              (i + 1) + '. ' + h.name + ' [' + shortStyleLabel(h.styleType) + ' | ' + h.status + ']' + (h.mapsRating !== null ? ' ★' + h.mapsRating.toFixed(1) + '(' + (h.mapsReviewCount ?? 0) + ')' : ''),
-              '   • Biển tắm: ' + renderDistPair(h.distBeachM, h.walkBeachMin) + ' | Quảng trường: ' + renderDistPair(h.distSquareM, h.walkSquareMin),
-              '   • Giá 2 phòng đơn (T7): ' + (total !== null ? formatVnd(total) : 'Chưa hỏi'),
-              h.phone ? '   • SĐT: ' + h.phone : null,
-              h.mapsUrl ? '   • Maps: ' + h.mapsUrl : null
-            ].filter(Boolean).join('\n');
-          }).join('\n\n');
-      }
-
-      function buildShareableHtml(homestays) {
-        const jsonData = JSON.stringify(homestays).replace(/<\/script/gi, '<\\/script');
-        const exportedAt = new Date().toLocaleString('vi-VN');
-        const closeScript = '<' + '/script>';
-        return '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />' +
-          '<title>So sánh Homestay Phước Hải 2N1Đ</title>' +
-          '<style>:root{--bg:#f4f8fb;--card:#fff;--ink:#0f172a;--muted:#475569;--line:#dbe4ee;--brand:#0284c7;--brand-soft:#e0f2fe;--ok:#059669;--ok-soft:#d1fae5;--warn:#d97706;--warn-soft:#fef3c7;--err:#dc2626;--err-soft:#fee2e2;--chip:#f1f5f9}@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#111b2e;--ink:#f1f5f9;--muted:#94a3b8;--line:#23314a;--brand:#38bdf8;--brand-soft:#0c2d48;--ok:#34d399;--ok-soft:#06382b;--warn:#fbbf24;--warn-soft:#3f2d07;--err:#f87171;--err-soft:#451212;--chip:#1b2840}}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}.wrap{max-width:1180px;margin:0 auto;padding:16px}.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}.muted{color:var(--muted);font-size:12px}.cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.price{font-size:18px;font-weight:700}a.btn{display:inline-block;text-decoration:none;font-size:12px;font-weight:600;padding:6px 10px;border-radius:9px;background:var(--brand-soft);color:var(--brand)}</style></head><body>' +
-          '<div class="wrap"><header class="hero"><h1 style="margin:0 0 4px">Danh sách Homestay Phước Hải (2 phòng đơn)</h1><p class="muted" style="margin:0">Cập nhật: ' + exportedAt + ' · 26–27/12/2026</p></header><main id="v-cards" class="grid"></main></div>' +
-          '<script>const DATA=' + jsonData + ';const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");const vnd=n=>n==null?"—":Number(n).toLocaleString("vi-VN")+"đ";const tot=h=>{const p1=h.priceSingle1,p2=h.priceSingle2,e=Number(h.extraFee)||0;if(p1==null&&p2==null)return null;if(p1!=null&&p2==null)return Number(p1)*2+e;if(p1==null&&p2!=null)return Number(p2)*2+e;return Number(p1)+Number(p2)+e;};document.getElementById("v-cards").innerHTML=DATA.map(h=>{const t=tot(h);return \'<article class="card"><strong>\'+esc(h.name)+\' (\'+esc(h.status)+\')</strong><div class="muted">Biển: \'+(h.distBeachM??"—")+\'m (\'+(h.walkBeachMin??"—")+\'p) · QT: \'+(h.distSquareM??"—")+\'m (\'+(h.walkSquareMin??"—")+\'p)</div><div class="price">\'+(t!=null?vnd(t):"Chưa hỏi giá")+\'</div>\'+(h.photos&&h.photos[0]?\'<img class="cover" src="\'+h.photos[0].dataUrl+\'" alt="\'+esc(h.name)+\'" />\':\'\')+(h.pros?\'<div style="font-size:13px">+ \'+esc(h.pros)+\'</div>\':\'\')+(h.cons?\'<div style="font-size:13px">! \'+esc(h.cons)+\'</div>\':\'\')+(h.mapsUrl?\'<div><a class="btn" href="\'+esc(h.mapsUrl)+\'" target="_blank" rel="noopener">Mở Maps</a></div>\':\'\')+\'</article>\';}).join("");' +
-          closeScript + '</body></html>';
+        if (!list.length) return 'Chưa có homestay nào trong mục này.';
+        return list.map((h, i) => (i + 1) + '. ' + h.name + ' [' + h.status + '] — ' + (calcTotalPrice(h) !== null ? formatVnd(calcTotalPrice(h)) : 'Chưa hỏi') + (h.mapsUrl ? '\n   ' + h.mapsUrl : '')).join('\n');
       }
 
       // Event wiring
       el('btn-toggle-pin').addEventListener('click', () => {
-        const inp = el('pin-input');
-        const show = inp.type === 'password';
-        inp.type = show ? 'text' : 'password';
-        el('btn-toggle-pin').textContent = show ? 'Ẩn' : 'Hiện';
+        const inp = el('pin-input'); const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password'; el('btn-toggle-pin').textContent = show ? 'Ẩn' : 'Hiện';
       });
-
       el('pin-form').addEventListener('submit', (e) => {
         e.preventDefault();
         unlockWithPin(el('pin-input').value.trim(), el('remember-pin').checked, el('name-input').value.trim());
       });
-
       el('btn-lock').addEventListener('click', () => lockApp());
       el('btn-refresh').addEventListener('click', () => loadFromCloud(true));
-
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && activePin && Date.now() - lastSyncTs > 15000) {
-          loadFromCloud(false);
-        }
+        if (document.visibilityState === 'visible' && activePin && Date.now() - lastSyncTs > 15000) loadFromCloud(false);
       });
 
       document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { ui.tab = btn.dataset.tab; renderTabs(); if (ui.tab === 'templates') renderTemplates(); }));
+      el('day-pills').addEventListener('click', (e) => { const b = e.target.closest('[data-day]'); if (b) { ui.dayFilter = b.dataset.day; renderItinerary(); } });
+
+      // Toggle itinerary done (delegated on whole view-plan including Next Up card)
+      el('view-plan').addEventListener('click', async (e) => {
+        const toggleBtn = e.target.closest('[data-it-toggle]');
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.itToggle;
+          const nextVal = toggleBtn.dataset.nextDone === '1';
+          const it = state.itinerary.find(x => x.id === id);
+          if (!it) return;
+          const prev = it.isDone;
+          it.isDone = nextVal; renderItinerary();
+          try {
+            await apiFetch('POST', { action: 'toggle_itinerary_done', id, is_done: nextVal, updated_by: activeUser });
+            showToast(nextVal ? 'Đã hoàn thành: ' + it.title : 'Đã mở lại chặng');
+          } catch (err) {
+            it.isDone = prev; renderItinerary();
+            showToast('Lỗi cập nhật: ' + err.message, true);
+          }
+          return;
+        }
+        const editBtn = e.target.closest('[data-it-edit]');
+        if (editBtn) { openItModal(editBtn.dataset.itEdit); }
+      });
+
+      el('btn-add-it').addEventListener('click', () => openItModal(null));
+      el('btn-close-it').addEventListener('click', closeItModal);
+      el('btn-cancel-it').addEventListener('click', closeItModal);
+      el('it-modal').addEventListener('click', (e) => { if (e.target === el('it-modal')) closeItModal(); });
+
+      el('it-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = el('btn-save-it'); btn.disabled = true; btn.textContent = 'Đang lưu...';
+        const existing = el('it-id').value ? state.itinerary.find(x => x.id === el('it-id').value) : null;
+        const item = {
+          id: el('it-id').value || ('it_' + el('it-day').value + '_' + Date.now()),
+          dayNum: Number(el('it-day').value),
+          timeSlot: el('it-time').value.trim(),
+          title: el('it-title').value.trim(),
+          placeName: el('it-place').value.trim(),
+          category: el('it-category').value,
+          address: el('it-address').value.trim(),
+          mapsUrl: el('it-maps-url').value.trim(),
+          directionsUrl: el('it-dir-url').value.trim(),
+          driveInfo: el('it-drive-info').value.trim(),
+          openingHours: el('it-hours').value.trim(),
+          notes: el('it-notes').value.trim(),
+          sortOrder: toNumOrNull(el('it-order').value) ?? 100,
+          isOptional: el('it-optional').checked,
+          isDone: existing ? existing.isDone : false
+        };
+        try {
+          const resp = await apiFetch('POST', { action: 'upsert_itinerary', trip_id: TRIP_ID, item, updated_by: activeUser });
+          const saved = resp.item;
+          const idx = state.itinerary.findIndex(x => x.id === saved.id);
+          if (idx >= 0) state.itinerary[idx] = saved; else state.itinerary.push(saved);
+          state.itinerary.sort((a, b) => (a.dayNum - b.dayNum) || (a.sortOrder - b.sortOrder));
+          closeItModal(); renderItinerary();
+          showToast('Đã lưu điểm lịch trình!');
+        } catch (err) {
+          showToast('Lỗi lưu: ' + err.message, true);
+        } finally {
+          btn.disabled = false; btn.textContent = 'Lưu lên Supabase';
+        }
+      });
+
+      el('btn-delete-it').addEventListener('click', async () => {
+        const id = el('it-id').value;
+        if (!id || !confirm('Xóa điểm này khỏi lịch trình chung?')) return;
+        try {
+          await apiFetch('POST', { action: 'delete_itinerary', id });
+          state.itinerary = state.itinerary.filter(x => x.id !== id);
+          closeItModal(); renderItinerary(); showToast('Đã xóa điểm lịch trình');
+        } catch (err) { showToast('Lỗi xóa: ' + err.message, true); }
+      });
+
+      // Homestay events
       el('status-pills').addEventListener('click', (e) => { const b = e.target.closest('[data-pill]'); if (b) { ui.statusFilter = b.dataset.pill; renderAll(); } });
       el('search-input').addEventListener('input', (e) => { ui.search = e.target.value; const f = getFilteredHomestays(); renderCards(f); renderTable(f); });
       el('style-filter-select').addEventListener('change', (e) => { ui.styleFilter = e.target.value; const f = getFilteredHomestays(); renderCards(f); renderTable(f); });
       el('sort-select').addEventListener('change', (e) => { ui.sort = e.target.value; const f = getFilteredHomestays(); renderCards(f); renderTable(f); });
       el('filter-beach-500').addEventListener('change', (e) => { ui.onlyBeach500 = e.target.checked; const f = getFilteredHomestays(); renderCards(f); renderTable(f); });
       el('filter-kitchen').addEventListener('change', (e) => { ui.onlyKitchen = e.target.checked; const f = getFilteredHomestays(); renderCards(f); renderTable(f); });
-
       el('btn-add').addEventListener('click', () => openEditModal(null));
       el('btn-close-edit').addEventListener('click', closeEditModal);
       el('btn-cancel-edit').addEventListener('click', closeEditModal);
       el('edit-modal').addEventListener('click', (e) => { if (e.target === el('edit-modal')) closeEditModal(); });
       ['f-price-s1', 'f-price-s2', 'f-extra-fee'].forEach(id => el(id).addEventListener('input', updateLivePriceSummary));
-      el('f-dist-beach-m').addEventListener('input', (e) => { const v = e.target.value; if (v !== '' && !Number.isNaN(Number(v))) el('c-beach').checked = Number(v) <= 500; });
 
       el('photo-dropzone').addEventListener('click', () => el('f-photo-input').click());
       el('f-photo-input').addEventListener('change', async (e) => { await handleImageFiles(e.target.files); e.target.value = ''; });
-      ['dragenter', 'dragover'].forEach(evt => el('photo-dropzone').addEventListener(evt, (e) => { e.preventDefault(); el('photo-dropzone').classList.add('drag'); }));
-      ['dragleave', 'drop'].forEach(evt => el('photo-dropzone').addEventListener(evt, (e) => { e.preventDefault(); el('photo-dropzone').classList.remove('drag'); }));
-      el('photo-dropzone').addEventListener('drop', async (e) => { if (e.dataTransfer && e.dataTransfer.files) await handleImageFiles(e.dataTransfer.files); });
       document.addEventListener('paste', async (e) => {
         if (el('edit-modal').classList.contains('hidden')) return;
         const imgs = Array.from((e.clipboardData && e.clipboardData.items) || []).filter(it => it.type && it.type.startsWith('image/')).map(it => it.getAsFile()).filter(Boolean);
@@ -1003,120 +1340,74 @@
 
       el('edit-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const saveBtn = el('btn-save-hs');
-        saveBtn.disabled = true; saveBtn.textContent = 'Đang lưu...';
+        const saveBtn = el('btn-save-hs'); saveBtn.disabled = true; saveBtn.textContent = 'Đang lưu...';
         const existing = el('f-id').value ? state.homestays.find(h => h.id === el('f-id').value) : null;
         const hsPayload = {
           id: el('f-id').value || ('hs_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
-          name: el('f-name').value.trim(),
-          status: el('f-status').value,
-          styleType: el('f-style-type').value,
-          styleNote: el('f-style-note').value.trim(),
-          phone: el('f-phone').value.trim(),
-          address: el('f-address').value.trim(),
-          mapsUrl: el('f-maps-url').value.trim(),
-          websiteUrl: el('f-website-url').value.trim(),
-          mapsRating: toNumOrNull(el('f-maps-rating').value),
-          mapsReviewCount: toNumOrNull(el('f-maps-count').value),
-          checkInOut: el('f-checkinout').value.trim(),
-          distBeachM: toNumOrNull(el('f-dist-beach-m').value),
-          walkBeachMin: toNumOrNull(el('f-walk-beach-min').value),
-          distBeachNote: el('f-dist-beach-note').value.trim(),
-          distSquareM: toNumOrNull(el('f-dist-square-m').value),
-          walkSquareMin: toNumOrNull(el('f-walk-square-min').value),
+          name: el('f-name').value.trim(), status: el('f-status').value, styleType: el('f-style-type').value,
+          styleNote: el('f-style-note').value.trim(), phone: el('f-phone').value.trim(), address: el('f-address').value.trim(),
+          mapsUrl: el('f-maps-url').value.trim(), websiteUrl: el('f-website-url').value.trim(),
+          mapsRating: toNumOrNull(el('f-maps-rating').value), mapsReviewCount: toNumOrNull(el('f-maps-count').value),
+          checkInOut: el('f-checkinout').value.trim(), distBeachM: toNumOrNull(el('f-dist-beach-m').value),
+          walkBeachMin: toNumOrNull(el('f-walk-beach-min').value), distBeachNote: el('f-dist-beach-note').value.trim(),
+          distSquareM: toNumOrNull(el('f-dist-square-m').value), walkSquareMin: toNumOrNull(el('f-walk-square-min').value),
           distSquareNote: el('f-dist-square-note').value.trim(),
-          checks: {
-            nearBeach500: el('c-beach').checked,
-            nearSquareMarket: el('c-square').checked,
-            safeParking: el('c-parking').checked,
-            cleanAcPrivateWc: el('c-clean').checked,
-            hasKitchen: el('c-kitchen').checked
-          },
-          priceSingle1: toNumOrNull(el('f-price-s1').value),
-          priceSingle2: toNumOrNull(el('f-price-s2').value),
-          extraFee: toNumOrNull(el('f-extra-fee').value) || 0,
-          depositNote: el('f-deposit-note').value.trim(),
-          score: toNumOrNull(el('f-score').value),
-          pros: el('f-pros').value.trim(),
-          cons: el('f-cons').value.trim(),
-          chatNotes: el('f-chat-notes').value.trim(),
-          sortOrder: existing ? (existing.sortOrder ?? 100) : 0,
+          checks: { nearBeach500: el('c-beach').checked, nearSquareMarket: el('c-square').checked, safeParking: el('c-parking').checked, cleanAcPrivateWc: el('c-clean').checked, hasKitchen: el('c-kitchen').checked },
+          priceSingle1: toNumOrNull(el('f-price-s1').value), priceSingle2: toNumOrNull(el('f-price-s2').value),
+          extraFee: toNumOrNull(el('f-extra-fee').value) || 0, depositNote: el('f-deposit-note').value.trim(),
+          score: toNumOrNull(el('f-score').value), pros: el('f-pros').value.trim(), cons: el('f-cons').value.trim(),
+          chatNotes: el('f-chat-notes').value.trim(), sortOrder: existing ? (existing.sortOrder ?? 100) : 0,
           photos: ui.editingPhotos
         };
         try {
           const resp = await apiFetch('POST', { action: 'upsert_homestay', trip_id: TRIP_ID, homestay: hsPayload, updated_by: activeUser });
           const saved = resp.homestay;
           const idx = state.homestays.findIndex(h => h.id === saved.id);
-          if (idx >= 0) state.homestays[idx] = saved;
-          else state.homestays.unshift(saved);
-          lastSyncTs = Date.now();
-          closeEditModal(); renderAll();
-          showToast('Đã lưu ' + saved.name + ' lên Supabase!');
-        } catch (err) {
-          showToast('Lỗi lưu Supabase: ' + err.message, true);
-        } finally {
-          saveBtn.disabled = false; saveBtn.textContent = 'Lưu lên Supabase';
-        }
+          if (idx >= 0) state.homestays[idx] = saved; else state.homestays.unshift(saved);
+          closeEditModal(); renderAll(); showToast('Đã lưu ' + saved.name);
+        } catch (err) { showToast('Lỗi lưu: ' + err.message, true); }
+        finally { saveBtn.disabled = false; saveBtn.textContent = 'Lưu lên Supabase'; }
       });
 
       el('btn-delete-hs').addEventListener('click', async () => {
-        const id = el('f-id').value;
-        const hs = state.homestays.find(h => h.id === id);
-        if (!hs || !confirm('Xóa "' + hs.name + '" trên Supabase? Mọi người trong nhóm sẽ không thấy nữa.')) return;
+        const id = el('f-id').value; const hs = state.homestays.find(h => h.id === id);
+        if (!hs || !confirm('Xóa "' + hs.name + '" trên Supabase?')) return;
         try {
           await apiFetch('POST', { action: 'delete_homestay', id });
           state.homestays = state.homestays.filter(h => h.id !== id);
-          closeEditModal(); renderAll();
-          showToast('Đã xóa ' + hs.name);
-        } catch (err) {
-          showToast('Lỗi xóa: ' + err.message, true);
-        }
+          closeEditModal(); renderAll(); showToast('Đã xóa ' + hs.name);
+        } catch (err) { showToast('Lỗi xóa: ' + err.message, true); }
       });
 
       el('cards-container').addEventListener('click', (e) => {
         const lbBtn = e.target.closest('[data-open-lb]'); if (lbBtn) { openLightbox(lbBtn.dataset.openLb, Number(lbBtn.dataset.lbIdx) || 0); return; }
         const editBtn = e.target.closest('[data-edit]'); if (editBtn) { openEditModal(editBtn.dataset.edit); return; }
-        const inboxBtn = e.target.closest('[data-copy-inbox]'); if (inboxBtn) { const hs = state.homestays.find(h => h.id === inboxBtn.dataset.copyInbox); copyText(buildTemplates(hs)[0].text, 'Đã copy tin nhắn hỏi 2 phòng đơn!'); return; }
-        const phoneBtn = e.target.closest('[data-copy-phone]'); if (phoneBtn) copyText(phoneBtn.dataset.copyPhone, 'Đã copy SĐT: ' + phoneBtn.dataset.copyPhone);
+        const inboxBtn = e.target.closest('[data-copy-inbox]'); if (inboxBtn) { const hs = state.homestays.find(h => h.id === inboxBtn.dataset.copyInbox); copyText(buildTemplates(hs)[0].text, 'Đã copy mẫu tin nhắn!'); return; }
+        const phoneBtn = e.target.closest('[data-copy-phone]'); if (phoneBtn) copyText(phoneBtn.dataset.copyPhone, 'Đã copy SĐT');
       });
-
       el('cards-container').addEventListener('change', async (e) => {
         const sel = e.target.closest('[data-quick-status]'); if (!sel) return;
         const hs = state.homestays.find(h => h.id === sel.dataset.quickStatus); if (!hs) return;
-        const oldStatus = hs.status;
-        hs.status = sel.value;
-        renderAll();
+        const old = hs.status; hs.status = sel.value; renderAll();
         try {
           await apiFetch('POST', { action: 'quick_status', id: hs.id, status: sel.value, updated_by: activeUser });
-          hs.updatedBy = activeUser;
-          hs.updatedAt = new Date().toISOString();
-          renderAll();
           showToast(hs.name + ' → ' + hs.status);
-        } catch (err) {
-          hs.status = oldStatus; renderAll();
-          showToast('Không đổi được trạng thái: ' + err.message, true);
-        }
+        } catch (err) { hs.status = old; renderAll(); showToast('Lỗi: ' + err.message, true); }
       });
-
       el('table-body').addEventListener('click', (e) => { const row = e.target.closest('[data-edit]'); if (row) openEditModal(row.dataset.edit); });
       el('template-homestay-select').addEventListener('change', (e) => { ui.templateTargetId = e.target.value; renderTemplates(); });
-      el('templates-container').addEventListener('click', (e) => { const btn = e.target.closest('[data-copy-tpl]'); if (!btn) return; const t = state.homestays.find(h => h.id === ui.templateTargetId) || null; copyText(buildTemplates(t)[Number(btn.dataset.copyTpl)].text, 'Đã copy mẫu tin nhắn!'); });
+      el('templates-container').addEventListener('click', (e) => { const btn = e.target.closest('[data-copy-tpl]'); if (!btn) return; const t = state.homestays.find(h => h.id === ui.templateTargetId) || null; copyText(buildTemplates(t)[Number(btn.dataset.copyTpl)].text, 'Đã copy!'); });
 
       el('btn-open-share').addEventListener('click', () => el('share-modal').classList.remove('hidden'));
       el('btn-close-share').addEventListener('click', () => el('share-modal').classList.add('hidden'));
       el('share-modal').addEventListener('click', (e) => { if (e.target === el('share-modal')) el('share-modal').classList.add('hidden'); });
-      el('btn-download-share-html').addEventListener('click', () => { const fn = 'phuoc_hai_share_' + dateStamp() + '.html'; downloadFile(fn, buildShareableHtml(state.homestays), 'text/html;charset=utf-8'); showToast('Đã tải ' + fn); });
-      el('btn-copy-summary-shortlist').addEventListener('click', () => copyText(buildSummaryText(true), 'Đã copy tóm tắt Shortlist!'));
-      el('btn-copy-summary-all').addEventListener('click', () => copyText(buildSummaryText(false), 'Đã copy tóm tắt tất cả căn!'));
-
-      const doExportJson = () => { const fn = 'phuoc_hai_supabase_backup_' + dateStamp() + '.json'; downloadFile(fn, JSON.stringify({ trip: state.trip, updatedAt: new Date().toISOString(), homestays: state.homestays }, null, 2), 'application/json;charset=utf-8'); showToast('Đã tải ' + fn); };
+      el('btn-copy-plan-text').addEventListener('click', () => copyText(buildPlanText(), 'Đã copy toàn bộ lịch trình 2N1Đ!'));
+      el('btn-copy-summary-shortlist').addEventListener('click', () => copyText(buildSummaryText(true), 'Đã copy Shortlist!'));
+      el('btn-copy-summary-all').addEventListener('click', () => copyText(buildSummaryText(false), 'Đã copy tất cả homestay!'));
+      const doExportJson = () => downloadFile('phuoc_hai_backup.json', JSON.stringify({ trip: state.trip, homestays: state.homestays, itinerary: state.itinerary }, null, 2), 'application/json;charset=utf-8');
       el('btn-export-json').addEventListener('click', doExportJson);
       el('btn-modal-export-json').addEventListener('click', doExportJson);
-
-      const triggerImport = () => el('input-import-json').click();
-      el('btn-import-json').addEventListener('click', triggerImport);
-      el('btn-banner-import').addEventListener('click', triggerImport);
-
+      el('btn-import-json').addEventListener('click', () => el('input-import-json').click());
       el('input-import-json').addEventListener('change', async (e) => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
         const r = new FileReader();
@@ -1124,19 +1415,14 @@
           try {
             const p = JSON.parse(String(r.result));
             const list = Array.isArray(p) ? p : (Array.isArray(p.homestays) ? p.homestays : null);
-            if (!list || !list.length) throw new Error('File JSON không có dữ liệu homestay.');
-            if (!confirm('Đồng bộ ' + list.length + ' homestay (kèm ảnh) từ file JSON lên Supabase?')) return;
-            let done = 0;
-            for (const item of list) {
-              done++;
-              showToast('Đang tải lên Supabase: ' + done + '/' + list.length + ' (' + (item.name || '') + ')...', false, 0);
-              await apiFetch('POST', { action: 'upsert_homestay', trip_id: TRIP_ID, homestay: item, updated_by: activeUser || 'Import JSON' });
+            if (!list || !list.length) throw new Error('File JSON không hợp lệ.');
+            if (!confirm('Đồng bộ ' + list.length + ' homestay lên Supabase?')) return;
+            for (let i = 0; i < list.length; i++) {
+              showToast('Đang tải: ' + (i + 1) + '/' + list.length + '...', false, 0);
+              await apiFetch('POST', { action: 'upsert_homestay', trip_id: TRIP_ID, homestay: list[i], updated_by: activeUser || 'Import JSON' });
             }
-            showToast('Hoàn tất! Đã đồng bộ ' + done + ' homestay lên Supabase!');
-            await loadFromCloud(false);
-          } catch (err) {
-            showToast('Lỗi nhập JSON: ' + err.message, true);
-          }
+            showToast('Hoàn tất đồng bộ!'); await loadFromCloud(false);
+          } catch (err) { showToast('Lỗi nhập JSON: ' + err.message, true); }
         };
         r.readAsText(f, 'utf-8'); e.target.value = '';
       });
@@ -1145,20 +1431,7 @@
       el('btn-lb-prev').addEventListener('click', () => { ui.lightboxIndex = (ui.lightboxIndex - 1 + ui.lightboxPhotos.length) % ui.lightboxPhotos.length; updateLightbox(); });
       el('btn-lb-next').addEventListener('click', () => { ui.lightboxIndex = (ui.lightboxIndex + 1) % ui.lightboxPhotos.length; updateLightbox(); });
       el('lightbox-modal').addEventListener('click', (e) => { if (e.target === el('lightbox-modal')) closeLightbox(); });
-      document.addEventListener('keydown', (e) => {
-        if (!el('lightbox-modal').classList.contains('hidden')) {
-          if (e.key === 'Escape') closeLightbox();
-          if (e.key === 'ArrowLeft') { ui.lightboxIndex = (ui.lightboxIndex - 1 + ui.lightboxPhotos.length) % ui.lightboxPhotos.length; updateLightbox(); }
-          if (e.key === 'ArrowRight') { ui.lightboxIndex = (ui.lightboxIndex + 1) % ui.lightboxPhotos.length; updateLightbox(); }
-          return;
-        }
-        if (e.key === 'Escape') {
-          if (!el('edit-modal').classList.contains('hidden')) closeEditModal();
-          if (!el('share-modal').classList.contains('hidden')) el('share-modal').classList.add('hidden');
-        }
-      });
 
-      // Auto-restore saved PIN / name
       const savedName = localStorage.getItem(KEY_USER_NAME) || '';
       if (savedName) el('name-input').value = savedName;
       const savedLocalPin = localStorage.getItem(KEY_PIN_LOCAL);
